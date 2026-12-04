@@ -84,6 +84,13 @@ class Document:
                 except ValueError:
                     self.diagnostics.append(Diagnostic(code="invalid_update_date", message=match[1]))
                 break
+        if updated_on is None:
+            for node in self.soup.select(".hero-copy .freshness strong"):
+                try:
+                    updated_on = datetime.strptime(text(node), "%B %d, %Y").date()
+                    break
+                except ValueError:
+                    continue
         return SourceInfo(
             url=HttpUrl(self.url),
             fetched_at=self.fetched_at,

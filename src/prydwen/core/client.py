@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from types import TracebackType
@@ -69,12 +69,15 @@ class GameClient:
         resource: str,
         url: str,
         model: type[Output],
-        parser: Callable[[Document], Output],
+        parser: Callable[[Document], Output] | None,
         force_new: bool,
+        *,
+        prepare: Callable[[], Awaitable[Callable[[Document], Output]]] | None = None,
+        transport: PageTransport | None = None,
     ) -> Output:
         """Read a valid resource cache or fetch, parse, validate, and persist one endpoint."""
         if not self._active:
-            raise ClientClosedError("Use an active 'async with Prydwen.Endfield()' context")
+            raise ClientClosedError("Use an active 'async with' game client context")
         if not isinstance(force_new, bool):
             raise TypeError("force_new must be a bool")
         self._cache.register(resource)
@@ -92,12 +95,17 @@ class GameClient:
                             "delivery": DeliveryInfo(from_cache=True, read_at=self._now()),
                         }
                     )
-            page = await self._transport.fetch(url)
+            page = await (transport or self._transport).fetch(url)
+            if prepare is not None:
+                parser = await prepare()
+            if parser is None:
+                raise ValueError("A resource parser is required")
+            resource_parser = parser
 
             def parse() -> Output:
                 """Convert required source field failures into a typed schema error."""
                 try:
-                    return parser(Document(page.html, page.url, page.fetched_at))
+                    return resource_parser(Document(page.html, page.url, page.fetched_at))
                 except (KeyError, ValueError, TypeError) as error:
                     raise UpstreamSchemaError(f"Invalid {resource} source data: {error}") from error
 

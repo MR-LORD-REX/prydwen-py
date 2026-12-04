@@ -29,6 +29,8 @@ The cache stores no cookies, HTTP sessions, challenge pages, or Python pickles. 
 
 ## Override or clear
 
+Star Rail uses the separate `star-rail/` game directory. Its indexes, three-mode tier dataset, guide and gear details, recommendation JSON, and versioned live Nanoka catalogs have independent resource keys. Full detail caches include explicit relationships, so valid detail reads do not make background API requests. See [Star Rail cache and refresh](../reference/star-rail.md#cache-and-refresh) for the complete resource list and refresh dependencies.
+
 ```python
 from pathlib import Path
 from prydwen import Prydwen

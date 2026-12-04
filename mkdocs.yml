@@ -41,6 +41,7 @@ nav:
   - Reference:
       - Prydwen client: reference/client.md
       - Endfield methods: reference/endfield.md
+      - Star Rail methods: reference/star-rail.md
       - Output models: reference/output-models.md
   - Maintainers:
       - Architecture and games: maintainers/architecture.md

@@ -2,6 +2,9 @@
 
 ## 0.1.0 - Unreleased
 
+- Add `Prydwen.StarRail()` with HSR Cards build extraction, separate character forms and official live Nanoka IDs.
+- Add Light Cone detail stats/effects, separate relic/planar details, explicit recommended-character relationships, MOC/PF/AS tier methods, banners, and codes.
+- Add versioned raw Nanoka caching, per-game cache clearing, and captured HSR regression tests for current and legacy page layouts.
 - Add the asynchronous `Prydwen.Endfield()` client and the first thirteen data methods.
 - Add `character_build()` with complete builds, review ratings, best teams, optional damage pies, and timed or ordered rotations.
 - Add concise prose views that preserve all structured records, highlights, media, and shared full-guide caches, with regression captures for every inspected character.

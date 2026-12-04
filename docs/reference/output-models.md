@@ -1,5 +1,7 @@
 # Output models
 
+The resource models on this page describe Endfield. Star Rail has independent domain models under `prydwen.games.star_rail.models`, sharing `SourceInfo`, `Diagnostic`, `DeliveryInfo`, and the immutable base model. Its [reference](star-rail.md) documents official identities, HSR Cards build compatibility, gear details, and mode-specific tiers.
+
 Import domain types from `prydwen.games.endfield.models`. Shared provenance and identity models live in `prydwen.core.models` and the most useful shared models are also re-exported with Endfield types.
 
 ## Shared provenance

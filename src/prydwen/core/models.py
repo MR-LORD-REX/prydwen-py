@@ -57,7 +57,7 @@ class SourceInfo(Model):
     updated_on: date | None = None
     content_sha256: str
     parser_version: int = 1
-    extraction: Literal["dom", "dom+embedded"] = "dom"
+    extraction: Literal["dom", "dom+embedded", "json"] = "dom"
 
 
 class DeliveryInfo(Model):

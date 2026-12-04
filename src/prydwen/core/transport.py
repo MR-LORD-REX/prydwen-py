@@ -69,6 +69,10 @@ def is_challenge(response: RawResponse) -> bool:
 class HTMLTransport:
     """Reusable HTTP resources with one serialized requests-based fallback session."""
 
+    origin = "https://www.prydwen.gg"
+    content_type = "text/html"
+    content_label = "HTML"
+
     def __init__(self, timeout: float = 30, request_interval: float = 10, max_bytes: int = 8_000_000) -> None:
         if timeout <= 0 or request_interval < 0 or max_bytes <= 0:
             raise ValueError("timeout/max_bytes must be positive and request_interval nonnegative")
@@ -125,8 +129,8 @@ class HTMLTransport:
     def _check_url(self, url: str) -> None:
         """Reject off-origin redirects before any request reaches their target."""
         parsed = urlsplit(url)
-        if parsed.scheme != "https" or parsed.netloc != "www.prydwen.gg":
-            raise NetworkError(f"Refused page URL outside https://www.prydwen.gg: {url}")
+        if f"{parsed.scheme}://{parsed.netloc}" != self.origin:
+            raise NetworkError(f"Refused page URL outside {self.origin}: {url}")
 
     async def _aio_request(self, url: str) -> RawResponse:
         """Fetch bounded HTML with manually validated redirects."""
@@ -251,8 +255,28 @@ class HTMLTransport:
                 raise RateLimitError(url, 429)
             if response.status != 200:
                 raise HTTPStatusError(url, response.status)
-            if "text/html" not in response.headers.get("content-type", "").casefold():
-                raise NetworkError(f"Expected HTML from {url}")
+            if self.content_type not in response.headers.get("content-type", "").casefold():
+                raise NetworkError(f"Expected {self.content_label} from {url}")
             self._check_url(response.url)
             return FetchedPage(html=response.html, url=response.url, fetched_at=datetime.now(UTC))
         raise NetworkError(f"Retries exhausted for {url}")
+
+
+class JSONTransport(HTMLTransport):
+    """Use the same bounded requests and error handling for an allowlisted JSON origin."""
+
+    content_type = "application/json"
+    content_label = "JSON"
+
+    def __init__(
+        self,
+        timeout: float = 30,
+        request_interval: float = 10,
+        max_bytes: int = 8_000_000,
+        *,
+        origin: str = "https://www.prydwen.gg",
+    ) -> None:
+        if origin not in {"https://www.prydwen.gg", "https://static.nanoka.cc"}:
+            raise ValueError("Unsupported JSON origin")
+        self.origin = origin
+        super().__init__(timeout, request_interval, max_bytes)

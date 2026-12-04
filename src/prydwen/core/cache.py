@@ -191,7 +191,7 @@ class JsonCache:
                 paths = [str(character.page_url) for character in getattr(data, "characters", [])]
                 identifiers = [
                     {"identifier": entity.identifier, "name": entity.name}
-                    for field in ("characters", "weapons", "gears", "gear_sets")
+                    for field in ("characters", "weapons", "gears", "gear_sets", "light_cones", "relic_sets")
                     for entity in getattr(data, field, [])
                     if hasattr(entity, "identifier") and hasattr(entity, "name")
                 ]

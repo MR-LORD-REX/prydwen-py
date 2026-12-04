@@ -1,0 +1,209 @@
+[
+  {
+    "fixture": "characters.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters",
+    "captured_on": "2026-12-04",
+    "source_sha256": "ade2ab7b86e53b7db4be5f633ddff4807d4a77893270d56cc1d1e6198bf753e1",
+    "fixture_sha256": "46424d3d68d93f6a0dd4e2fd12164c4c40a10c19c7b26c1be33f9b63311e1c87",
+    "compressed_sha256": "cdc599a7925e7aa18c33097bfadb3afe476d812bde8f943dbfd8834b94dd324b",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "light-cones.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/light-cones",
+    "captured_on": "2026-12-04",
+    "source_sha256": "ef16facf5a5a75f92d519a7d419f857515a58f9ee4c5418a00cb8de2286bbff6",
+    "fixture_sha256": "cdb66bebf7413ca99470e685caee36a70eecc2d9dc2d82a692bc9f4b63b13cfc",
+    "compressed_sha256": "c32254c8967a262f3c027d8251f648d23fec5bfcbd1a8d61472a6dca20f004b9",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "relic-sets.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/relic-sets",
+    "captured_on": "2026-12-04",
+    "source_sha256": "bb1ff2fff26bc3068cfac3a9954202bf78ec4d05e02b6a4a8f652962ab794175",
+    "fixture_sha256": "442941d833bd8bf07cd15804788fc54a9861530277527e7021efe6701be46b3c",
+    "compressed_sha256": "17da8b3067a628af0188e7be1d1767238f6719ebce491cb1efca93e231e9c744",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "banners.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/banners",
+    "captured_on": "2026-12-04",
+    "source_sha256": "e9d4f379a771baaa0b674752d6f9f16661c3b0584fc44da278652a05b4dbf834",
+    "fixture_sha256": "e9c4303850753657515ba0b265017a238d366f7bc9d98344ce53292e238abfe1",
+    "compressed_sha256": "62532b597dfcbef4b65947c2281b55ceee7c776a084332343572e6c0f0e62826",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "codes.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/codes",
+    "captured_on": "2026-12-04",
+    "source_sha256": "18742ff870aac54042d32617a23437a2285b08ab15cd6841a161611c24995034",
+    "fixture_sha256": "93aea49d97d219b38c0c100578af0428cf1214c4bcf79eaf44eb1f252841443d",
+    "compressed_sha256": "7e45d156d715cc5bd5383fd920c28c2e404bad13232d7f48f0e15e71c3ccc263",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "tier-list.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/tier-list",
+    "captured_on": "2026-12-04",
+    "source_sha256": "14190c1cce4ad1e348e85797e4d50c68541ebc6c2643986d195484587762c54e",
+    "fixture_sha256": "8e75c35bff53e72646143cba8b43cee1c40f2a845ced05c4e6da4f0221c79632",
+    "compressed_sha256": "91b840b60bdf562f45962635300e3e8f644abbe9de1d0e719c09309082f8eb9e",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "characters-acheron.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/acheron",
+    "captured_on": "2026-12-04",
+    "source_sha256": "6e7a4346cab9b7f9b3ba73fd56667d008d05ed5ad8065dedf9654ec144983972",
+    "fixture_sha256": "f80ec0d9cbce57838114dc5fea110cfbe8ffcfb1e82eb75581635f2a0c69da9e",
+    "compressed_sha256": "f77ef6bfccf710b0c544130cdcec6cc1454716d0e3670397db3cf5eea0e82073",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "characters-trailblazer-elation.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-elation",
+    "captured_on": "2026-12-04",
+    "source_sha256": "6186722e17e1c8339d791717e15b06bd2619a8a99705ea6dfc49badb5664929e",
+    "fixture_sha256": "ed66818c4bc05190f488d05a0dec024814692a900eab08ece7250dbff89d945c",
+    "compressed_sha256": "22a50d659f1358a6849015060715d4bcd0d426e195542cf2b69622a4b173c452",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "characters-march-7th-swordmaster.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/march-7th-swordmaster",
+    "captured_on": "2026-12-04",
+    "source_sha256": "74f936a7580057b5cb378994b4231dd625c7add74c6630760af95e0355858385",
+    "fixture_sha256": "a8d1f1139d919f0f3f38189eb42af9e8dbc7ce5ef37e5750d2f240278777057f",
+    "compressed_sha256": "c78727c844db01b9007a47a60db627ca74f6c4f0b86d07e0c807c1677a88d3c8",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "light-cones-a-dream-scented-in-wheat.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/light-cones/a-dream-scented-in-wheat",
+    "captured_on": "2026-12-04",
+    "source_sha256": "9880d2af83bc403cd74185e3d9663dcc1a008987dcdb6aadfe5663818340eaca",
+    "fixture_sha256": "eeceb00232f3db08689347949f662fee58bf7d080d81b6a4d9f72a3990699cf5",
+    "compressed_sha256": "da8a7b0f252ff588fd2c168eed775fba8e025de7bcc99e5405fb83cbaffec023",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "relic-sets-as-navigator-isee-sees-it.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/relic-sets/as-navigator-isee-sees-it",
+    "captured_on": "2026-12-04",
+    "source_sha256": "bcba5b92606adefb5bd351eca597b1fc61a74f9fc912aba57dbab669fbde72af",
+    "fixture_sha256": "d761a076645395d6c3dc973a1a2d915751f5c213f5de21702b96428ef8593de5",
+    "compressed_sha256": "5eebfdaca1e253435bfb7eeaf7113deff0abab984dc525c47aeb52e8dd747d16",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "relic-sets-rutilant-arena.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/relic-sets/rutilant-arena",
+    "captured_on": "2026-12-04",
+    "source_sha256": "7dcad310abdc44c97dddf03d543e9d668dbb6ecb02a66772f13eeeb5cc71c620",
+    "fixture_sha256": "1f2a1520d2f664036f3453f6ef5a0f217107c21347c7948dcdaa8370496b54bd",
+    "compressed_sha256": "6caf133d7ce27354ed3d3820c945c100b3fb6a585e979abf396c9bee496473ef",
+    "transformation": "Relevant DOM with scripts, SVG geometry and unrelated navigation removed; original literal Flight text retained across 2000-character chunks, including length-prefixed text records."
+  },
+  {
+    "fixture": "live-character.json.gz",
+    "url": "https://static.nanoka.cc/hsr/4.7/character.json",
+    "captured_on": "2026-12-04",
+    "source_sha256": "cbfdf3e5cee794e0ca9549d98dc9a8e35164dd8ab9ae5fab424af7e8cb43a976",
+    "fixture_sha256": "cbfdf3e5cee794e0ca9549d98dc9a8e35164dd8ab9ae5fab424af7e8cb43a976",
+    "compressed_sha256": "61d4584893475ddcaeb89776545ac8bd22c4a0510d561c746ad4236b83c3522f",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "live-lightcone.json.gz",
+    "url": "https://static.nanoka.cc/hsr/4.7/lightcone.json",
+    "captured_on": "2026-12-04",
+    "source_sha256": "7cb7aefe5743ef07b994d4e7d7597dcb634b0205c5aa8c6338a2289bc154d845",
+    "fixture_sha256": "7cb7aefe5743ef07b994d4e7d7597dcb634b0205c5aa8c6338a2289bc154d845",
+    "compressed_sha256": "e8dcc1e03badf0a40212dd61b2fe8f5b2ad4a63cd46b2838caff8e507d724b07",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "live-relicset.json.gz",
+    "url": "https://static.nanoka.cc/hsr/4.7/relicset.json",
+    "captured_on": "2026-12-04",
+    "source_sha256": "3addc93e5d779671b27d6f78468d04bc127cfd793b096ff2aaac2feada405f94",
+    "fixture_sha256": "3addc93e5d779671b27d6f78468d04bc127cfd793b096ff2aaac2feada405f94",
+    "compressed_sha256": "4d952d126b12925bd04fda6e0e5047044ef4e6c61549d8c27a207648efba26ab",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "api-light-cones-a-dream-scented-in-wheat-characters.json.gz",
+    "url": "https://www.prydwen.gg/api/star-rail/light-cones/a-dream-scented-in-wheat/characters",
+    "captured_on": "2026-12-04",
+    "source_sha256": "94ba21cf9463f1d69533488d06ec71d7c20f0e4a8c61cc5a49d432df0d9f1871",
+    "fixture_sha256": "94ba21cf9463f1d69533488d06ec71d7c20f0e4a8c61cc5a49d432df0d9f1871",
+    "compressed_sha256": "9ece8c5836c247bcdcd38b9250c858e9124c65d0a823de9786ff9c8a35243f3d",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "api-relic-sets-as-navigator-isee-sees-it-characters.json.gz",
+    "url": "https://www.prydwen.gg/api/star-rail/relic-sets/as-navigator-isee-sees-it/characters",
+    "captured_on": "2026-12-04",
+    "source_sha256": "ec76b45498c13252875667ed8f0fb0059984590a4ce38e27b9ea28f39c84f105",
+    "fixture_sha256": "ec76b45498c13252875667ed8f0fb0059984590a4ce38e27b9ea28f39c84f105",
+    "compressed_sha256": "e2024cfcfb28e3b71b07aa9c88825483e673cb4c326b3805f71656697021b6b7",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "api-relic-sets-rutilant-arena-characters.json.gz",
+    "url": "https://www.prydwen.gg/api/star-rail/relic-sets/rutilant-arena/characters",
+    "captured_on": "2026-12-04",
+    "source_sha256": "e005d6ef363e268348a1d8f2e081633dff8e1c6fa3cca8fd510fe919c44d9108",
+    "fixture_sha256": "e005d6ef363e268348a1d8f2e081633dff8e1c6fa3cca8fd510fe919c44d9108",
+    "compressed_sha256": "70a6aa35be06076c257bc3d627dd3a351d3f4ef0632bee6198d3651544e71863",
+    "transformation": "Original public JSON compressed deterministically."
+  },
+  {
+    "fixture": "legacy-acheron-build.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/acheron",
+    "captured_on": "2026-11-14",
+    "source_sha256": "d2ff96385c8816d1c8ea7c1fbd75f4fe5d1d3362d9ac44d3b203844b2670bd93",
+    "fixture_sha256": "d2ff96385c8816d1c8ea7c1fbd75f4fe5d1d3362d9ac44d3b203844b2670bd93",
+    "compressed_sha256": "097dab04def39834235ab7abb1de0a12cfc5aa59de33cb93791c6d5f23f64d7e",
+    "transformation": "Existing HSR Cards regression fixture, compressed without changing the source snapshot."
+  },
+  {
+    "fixture": "legacy-asta-build.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/asta",
+    "captured_on": "2026-11-14",
+    "source_sha256": "fe7d97110169b665b0dff268b8af655bf5c9f88a794664462582bdf9173cb52f",
+    "fixture_sha256": "fe7d97110169b665b0dff268b8af655bf5c9f88a794664462582bdf9173cb52f",
+    "compressed_sha256": "ae3e94a93736fe75fb014882afc430086c07fcbea277b35065c3da39faae2dec",
+    "transformation": "Existing HSR Cards regression fixture, compressed without changing the source snapshot."
+  },
+  {
+    "fixture": "legacy-cyrene-build.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/cyrene",
+    "captured_on": "2026-11-14",
+    "source_sha256": "a733a4dfe9cfd8e6eb5e1da42ef766c55a26a3bca8c57c9edbb6115d9b1375a7",
+    "fixture_sha256": "a733a4dfe9cfd8e6eb5e1da42ef766c55a26a3bca8c57c9edbb6115d9b1375a7",
+    "compressed_sha256": "6a2137260d37013e13f56a4e9b46a7dad40609aa8630887010f3ca18af41ae36",
+    "transformation": "Existing HSR Cards regression fixture, compressed without changing the source snapshot."
+  },
+  {
+    "fixture": "legacy-luka-build.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/luka",
+    "captured_on": "2026-11-14",
+    "source_sha256": "87c7aefe0b5c1ed32af50677b2ab219b4efba50ed374c6037e713decc548fd3c",
+    "fixture_sha256": "87c7aefe0b5c1ed32af50677b2ab219b4efba50ed374c6037e713decc548fd3c",
+    "compressed_sha256": "804f2009c545d3382f4c8edd6a2df644b36d036c09652876d972f536c018a90b",
+    "transformation": "Existing HSR Cards regression fixture, compressed without changing the source snapshot."
+  },
+  {
+    "fixture": "legacy-the-herta-build.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/the-herta",
+    "captured_on": "2026-11-14",
+    "source_sha256": "5cdeb4e590193ef92a3026394463deb1a2e029d8a193c662bcf73a08c7f8c063",
+    "fixture_sha256": "5cdeb4e590193ef92a3026394463deb1a2e029d8a193c662bcf73a08c7f8c063",
+    "compressed_sha256": "955ee3c4ae791f5bf93b1b53bdfe9927e8a4d791638677368775dc2ad75763ef",
+    "transformation": "Existing HSR Cards regression fixture, compressed without changing the source snapshot."
+  }
+]

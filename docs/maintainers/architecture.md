@@ -11,7 +11,7 @@ Prydwen facade
 
 Game clients choose a resource, model, and pure parser. The shared loader manages context lifecycle, coalescing, cache validation, fetches, parsing workers, and atomic persistence. Parsers perform no I/O. Models do not fetch relationships or images.
 
-The site uses streaming SSR, including primary DOM content inside hidden containers. Select known section roots without discarding hidden content. The embedded adapter decodes a bounded subset of literal Next.js JSON text frames; it never evaluates JavaScript or treats unstable Flight IDs/array positions as selectors. Missing optional embedded enrichment falls back to DOM with diagnostics; missing required identities raises an error.
+The site uses streaming SSR, including primary DOM content inside hidden containers. Select known section roots without discarding hidden content. The embedded adapter decodes a bounded subset of literal Next.js JSON text frames, consuming length-prefixed opaque text by UTF-8 byte length before continuing. It never evaluates JavaScript or treats unstable Flight IDs/array positions as selectors. Missing optional embedded enrichment falls back to DOM with diagnostics; missing required identities raises an error.
 
 ## Character guide pipeline
 
@@ -26,6 +26,12 @@ The Endfield client discovers character URLs from the index and loads one guide 
 DOM order remains authoritative for rankings, loadouts, teams, and prose. Embedded literal JSON enriches identity/stats and supplies chart slices absent from the SSR chart container. Required DOM/metadata count disagreements fail explicitly. Unknown optional enrichment produces diagnostics instead of invented stats or chart values.
 
 Full guides are always cached. Concise projection runs after loading, including on a cache hit, and cannot replace the cached full model. Dynamic cache keys are contained beneath their registered resource group. Clearing that group invalidates in-flight child writes as well as removing existing guide files.
+
+## Star Rail enrichment
+
+Star Rail uses the same loader and cache. Its `prepare` callback performs asynchronous live Nanoka and recommendation enrichment only after a cache miss, then binds the resulting data to a pure parser. `games/star_rail/nanoka.py` owns the replaceable raw adapter. It caches the explicit `hsr.live` manifest version and three ID-keyed catalogs, preserving independent provider provenance. JSON transports retain the shared network limits and challenge handling.
+
+The HSR build parser retains HSR Cards' models and legacy section extractors in `build_common`, `build_gear`, `build_skills`, and `build_teams`. `build_current` handles the current layout. Each Trailblazer path remains a separate source entry; gender aliases resolve within that path only. One tier-list dataset stores all three rankings, and one relic index supplies separate relic and planar methods. Gear details load their own pages plus explicit public recommendation endpoints, with complete results cached together.
 
 ## Add another game
 
