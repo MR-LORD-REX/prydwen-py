@@ -8,6 +8,7 @@ from typing import Any
 from prydwen.core.models import Model
 
 from .models.builds import CharacterBuild
+from .models.common import ReviewInfo
 
 
 def concise_text(value: str, highlights: list[str] | None = None) -> str:
@@ -59,6 +60,8 @@ def concise_build(data: CharacterBuild) -> CharacterBuild:
 
     def visit(value: Any, field: str = "") -> Any:
         """Copy every model and collection without projecting away renderer data."""
+        if isinstance(value, ReviewInfo):
+            return value
         if isinstance(value, Model):
             return value.model_copy(
                 update={name: visit(getattr(value, name), name) for name in type(value).model_fields}

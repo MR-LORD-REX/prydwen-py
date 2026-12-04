@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import AsyncExitStack
 from functools import partial
 from pathlib import Path
@@ -31,7 +31,7 @@ from .models.catalogs import (
     UsedByCharacters,
 )
 from .models.codes import RedeemCodes
-from .models.common import Identifier, StarRailDataset
+from .models.common import Identifier, ReviewInfo, ReviewStatus, StarRailDataset
 from .models.tiers import ModeTierList, TierLists
 from .nanoka import RawNanokaClient
 from .parsers.banners import parse_banners
@@ -122,6 +122,7 @@ class StarRailClient(GameClient):
         force_new: bool,
         *,
         transport: PageTransport | None = None,
+        transform: Callable[[Output], Output] | None = None,
     ) -> Output:
         """Fetch enrichment only after the shared loader has established a cache miss."""
 
@@ -130,7 +131,9 @@ class StarRailClient(GameClient):
             index = await self._nanoka.index(force_new=force_new)
             return partial(parser, nanoka=index)
 
-        return await self._load(resource, url, model, None, force_new, prepare=prepare, transport=transport)
+        return await self._load(
+            resource, url, model, None, force_new, prepare=prepare, transport=transport, transform=transform
+        )
 
     @staticmethod
     def _validate_identifier(identifier: str | int) -> None:
@@ -223,7 +226,13 @@ class StarRailClient(GameClient):
         )
 
     async def character_build(
-        self, identifier: str | int, detailed: bool = True, *, force_new: bool = False
+        self,
+        identifier: str | int,
+        detailed: bool = True,
+        *,
+        force_new: bool = False,
+        review_done: bool = False,
+        review: ReviewInfo | Mapping[str, Any] | None = None,
     ) -> CharacterBuild:
         """Retrieve the full renderer-facing character guide.
 
@@ -231,17 +240,46 @@ class StarRailClient(GameClient):
             identifier: Source form slug, unambiguous name, or official ID.
             detailed: Keep full prose; False shortens prose while retaining every structured record.
             force_new: Refresh this guide and its live identity enrichment.
+            review_done: Persist review metadata before returning this guide.
+            review: Optional review fields overriding reviewed/maintainer/current UTC time/None defaults.
         Returns:
             CharacterBuild with equipment, stats, skills, traces, investment, synergies, and teams.
         Raises:
-            ValueError: If the identifier is invalid or ambiguous.
-            TypeError: If detailed or force_new is not a bool.
+            ValueError: If the identifier is invalid/ambiguous or review is invalid/provided without review_done.
+            TypeError: If a flag is not a bool or review is not a mapping or ReviewInfo.
             NotFoundError: If the character is absent from the index.
             PrydwenError: If retrieval or source validation fails.
         """
         self._validate_identifier(identifier)
-        if not isinstance(detailed, bool) or not isinstance(force_new, bool):
-            raise TypeError("detailed and force_new must be bools")
+        if not all(isinstance(flag, bool) for flag in (detailed, force_new, review_done)):
+            raise TypeError("detailed, force_new, and review_done must be bools")
+        if review is not None and not review_done:
+            raise ValueError("review requires review_done=True")
+        review_info = None
+        if review_done:
+            overrides: Mapping[str, Any]
+            if isinstance(review, ReviewInfo):
+                overrides = review.model_dump(exclude_unset=True)
+            elif review is None:
+                overrides = {}
+            elif isinstance(review, Mapping):
+                overrides = review
+            else:
+                raise TypeError("review must be a mapping or ReviewInfo")
+            review_info = ReviewInfo.model_validate(
+                {
+                    "status": ReviewStatus.REVIEWED,
+                    "reviewer": "maintainer",
+                    "reviewed_at": self._now(),
+                    "note": None,
+                    **overrides,
+                }
+            )
+
+        def update_review(build: CharacterBuild) -> CharacterBuild:
+            """Attach validated metadata to the full guide before any cache write or projection."""
+            return build.model_copy(update={"review": review_info})
+
         character = await self.get_character(identifier)
         data = await self._enriched(
             f"character_builds/{character.slug}",
@@ -249,6 +287,7 @@ class StarRailClient(GameClient):
             CharacterBuild,
             partial(parse_character_build, expected_identifier=character.slug),
             force_new,
+            transform=update_review if review_done else None,
         )
         return data if detailed else concise_build(data)
 

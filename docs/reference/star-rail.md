@@ -35,7 +35,23 @@ The internal `RawNanokaClient` is isolated in `games/star_rail/nanoka.py` so a f
 - `characters()` returns `AllCharacters` with `.characters` and `.total_count` in source order.
 - `list_characters()` returns `Identifier` models containing `.name`, `.identifier`, `.official_id`, and `.alternate_ids`.
 - `get_character(identifier)` returns one `Character` summary from the index.
-- `character_build(identifier, detailed=True)` returns `CharacterBuild`. `detailed` must be a bool. `False` shortens descriptive prose while keeping all recommendations, conditions, ranks, stats, skills, tiers, and teams.
+- `character_build(identifier, detailed=True, *, force_new=False, review_done=False, review=None)` returns `CharacterBuild`. All flags must be bools. `detailed=False` shortens descriptive prose while keeping all recommendations, conditions, ranks, stats, skills, tiers, teams, and complete review notes.
+
+New builds have draft review metadata: `status="draft"`, with `reviewer`, `reviewed_at`, and `note` all `None`. Set `review_done=True` to save `status="reviewed"`, `reviewer="maintainer"`, the current timezone-aware UTC timestamp in `reviewed_at`, and `note=None`.
+
+```python
+async with Prydwen.StarRail() as hsr:
+    reviewed = await hsr.character_build(1308, review_done=True)
+    custom = await hsr.character_build(
+        "acheron",
+        review_done=True,
+        review={"reviewer": "Sneha", "note": "Checked equipment and stat targets."},
+    )
+```
+
+`review` accepts a mapping or `ReviewInfo` model from `prydwen.games.star_rail.models`. Only explicitly supplied fields override the completed-review defaults, including explicit `None` values for nullable fields. `status` accepts `draft`, `reviewed`, or the previously supported `approved`; `reviewed_at` accepts a datetime or an ISO 8601 datetime string. Supplying `review` without `review_done=True` raises `ValueError`; invalid fields fail validation before any requests.
+
+When a valid build cache exists and `force_new=False`, the method updates that cache before returning, without fetching either provider. When fetching a new build, it applies the review before the initial cache write. Both paths save the full guide, even with `detailed=False`, and update the cache checksum and discovery metadata. Calls with the default `review_done=False` preserve an existing cached review. A forced refresh creates a new draft unless `review_done=True` is also supplied.
 
 The build extraction ports HSR Cards' Prydwen data contracts and supports both its captured layout and Prydwen's current layout. It retains ranked Light Cones and superimpositions, relic/planar groups, specialist conditions, paired two-piece sets, main-stat alternatives, exact priority expressions/operators, qualified stat targets, skills, traces, investment notes, editorial team alternatives, synergies, and analytics teams. Current pages also provide review sections, role ratings, and eidolons. Unpublished sections stay empty with availability flags and diagnostics.
 

@@ -40,14 +40,15 @@ class AssetRef(Model):
 
 
 class ReviewStatus(StrEnum):
-    """Distinguish an unreviewed draft from an explicitly approved build."""
+    """Distinguish draft, reviewed, and previously supported approved builds."""
 
     DRAFT = "draft"
+    REVIEWED = "reviewed"
     APPROVED = "approved"
 
 
 class ReviewInfo(Model):
-    """Record approval status, reviewer identity, timestamp, and optional review notes."""
+    """Record review status, reviewer identity, timestamp, and optional review notes."""
 
     status: ReviewStatus = ReviewStatus.DRAFT
     reviewer: str | None = None

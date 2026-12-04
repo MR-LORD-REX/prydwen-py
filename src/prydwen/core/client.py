@@ -74,8 +74,9 @@ class GameClient:
         *,
         prepare: Callable[[], Awaitable[Callable[[Document], Output]]] | None = None,
         transport: PageTransport | None = None,
+        transform: Callable[[Output], Output] | None = None,
     ) -> Output:
-        """Read a valid resource cache or fetch, parse, validate, and persist one endpoint."""
+        """Load one endpoint, applying optional updates under its lock before persistence."""
         if not self._active:
             raise ClientClosedError("Use an active 'async with' game client context")
         if not isinstance(force_new, bool):
@@ -88,6 +89,9 @@ class GameClient:
             if not force_new or self._refreshes[resource] > queued_refresh:
                 cached = await self._cache.read(resource, model, url)
                 if cached is not None:
+                    if transform is not None:
+                        cached = transform(cached)
+                        await self._cache.write(resource, cached, generation)
                     if generation == self._cache.generations[resource]:
                         await self._cache.update_metadata(resource, cached, generation)
                     return cached.model_copy(
@@ -110,6 +114,8 @@ class GameClient:
                     raise UpstreamSchemaError(f"Invalid {resource} source data: {error}") from error
 
             data = await asyncio.to_thread(parse)
+            if transform is not None:
+                data = transform(data)
             if generation == self._cache.generations[resource]:
                 await self._cache.write(resource, data, generation)
                 if generation == self._cache.generations[resource]:
