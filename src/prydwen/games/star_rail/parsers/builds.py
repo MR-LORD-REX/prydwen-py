@@ -31,6 +31,7 @@ from .build_teams import (
     _parse_teams,
 )
 from .common import character_identity, source_slug
+from .references import source_icon
 
 
 def _legacy_build(
@@ -120,6 +121,20 @@ def parse_character_build(
             raise UpstreamSchemaError("Character guide has no recognizable owner section")
         identity = _identity(document.soup, slug, document.url, nanoka)
     current = document.soup.select_one(".hsr-hero-name") is not None
+    if current:
+        identity = identity.model_copy(
+            update={
+                "drawcard": source_icon(
+                    document.soup.select_one(".hero-portrait img"), document, identity.drawcard
+                ),
+                "element_icon": source_icon(
+                    document.soup.select_one(".hero-chips .element img"), document, identity.element_icon
+                ),
+                "path_icon": source_icon(
+                    document.soup.select_one(".hero-chips .path img"), document, identity.path_icon
+                ),
+            }
+        )
     values = (
         current_build(document, nanoka, identity.nanoka_id)
         if current
@@ -138,6 +153,7 @@ def parse_character_build(
         "has_editorial_teams": bool(values.get("editorial_teams")),
         "has_synergies": bool(values.get("synergies")),
         "has_source_updated": bool(identity.last_updated),
+        "has_analytics": bool(values.get("analytics") and values["analytics"].available),
     }
     warnings = values.pop("warnings", [])
     for key, message in (
@@ -188,6 +204,7 @@ def parse_character_build(
             primary_mode=primary_mode,
             html_sha256=source.content_sha256,
             website_updates=updates,
+            parser_version="3",
         ),
         **values,
     )

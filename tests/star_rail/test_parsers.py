@@ -170,9 +170,9 @@ def test_concise_view_keeps_every_equipment_and_team_record(hsr_document, nanoka
     ] == [(cone.official_id, cone.rank, cone.superimposition, cone.score) for cone in full.light_cones]
     assert concise.teams == full.teams
     assert len(concise.synergies) == len(full.synergies)
-    assert sum(len(section.paragraphs[0]) for section in concise.review_sections) < sum(
-        len(section.paragraphs[0]) for section in full.review_sections
-    )
+    assert not concise.review_sections and full.review_sections
+    assert not concise.page_sections and full.page_sections
+    assert concise.analytics == full.analytics
 
 
 def test_three_tier_modes_use_their_own_ratings(hsr_document, nanoka_index):

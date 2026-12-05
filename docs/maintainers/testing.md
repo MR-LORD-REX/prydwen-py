@@ -27,6 +27,8 @@ Integration tests check that both detail modes share a full persistent guide, fo
 
 ## Live checks
 
+Star Rail's December 5, 2026 character-guide captures cover all 94 HSR forms in the source index. `tests/fixtures/star_rail/character_guides/manifest.json` records each canonical URL, capture date, original HTML hash, transformed HTML hash and compressed fixture hash. `tests/star_rail/test_character_sections.py` checks every tab, kit group, level/ascension step, material group, analytics distribution, editorial team, source icon and model round trip. It also verifies lossless structured compact output, ally-specific skills, Affinitive Eidolons, mixed/Flex equipment rows, DOM-only fallback and old-cache replacement. The [audit](star-rail-character-audit.md) describes the separate Playwright UI inspection.
+
 ```console
 python -m pytest -m live tests/live
 ```

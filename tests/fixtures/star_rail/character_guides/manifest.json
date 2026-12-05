@@ -1,0 +1,942 @@
+[
+  {
+    "slug": "acheron",
+    "fixture": "acheron.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/acheron",
+    "captured_on": "2026-12-05",
+    "source_sha256": "f8451b0ba9331a42e289a130f4bbd3c3e58415b56a401c1cba668d37119da404",
+    "fixture_sha256": "72711242c607caddc1fc24447060d5b38ec7d94eab3b4cf563e8f5722770c1e1",
+    "compressed_sha256": "fb72db84a3b9298afd3c212fbe90a329384fddd40cf03aadcca0192362ac7ec3",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "aglaea",
+    "fixture": "aglaea.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/aglaea",
+    "captured_on": "2026-12-05",
+    "source_sha256": "deb8e8803be44dd02f6dfe4650229035cd9de778a7076974c061770df2f6adda",
+    "fixture_sha256": "91eacd7a9b072a52b3607da0a337b61148b0f25a409b780f1d5b626b3692776f",
+    "compressed_sha256": "c1a52d7541c217a7347f517eb57a30c05333a9dec9c06f90feea4268e4eac47b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "aha",
+    "fixture": "aha.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/aha",
+    "captured_on": "2026-12-05",
+    "source_sha256": "46e895c283d51eed15d4fad3cd1d2c8ef73a03db1c3f324d418adfa052fe5dce",
+    "fixture_sha256": "d00d11c42198248fde1ef07ea5dd65c44790891de51e12e43208fe1a87d336a3",
+    "compressed_sha256": "038afa3cfea95a390c97be7f52923075bf589f1e8e96dbab1cfaedbd10fface9",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "anaxa",
+    "fixture": "anaxa.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/anaxa",
+    "captured_on": "2026-12-05",
+    "source_sha256": "88657bf5e4f25c501c82453f0edce4f2863f037dca243309b7ae411ed92086d8",
+    "fixture_sha256": "d488f20e05f90a20280442b0b54d662a3ec79e868aa8b3c7d581a92a81e8ce36",
+    "compressed_sha256": "0af89ff235e74992f54aaff08802c291408c236e790ed43f8b8fb0246eeb953e",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "archer",
+    "fixture": "archer.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/archer",
+    "captured_on": "2026-12-05",
+    "source_sha256": "4a7a56062bde98a1bd8ac615568f2d7ca0c3565d083b69ba38a555e0fa852c77",
+    "fixture_sha256": "5ad14d3b636e06828670fd15fa39149e0dd8391d0268081d4706d8cce3b5677e",
+    "compressed_sha256": "0f78389dcb49a055279c34912430d60b0bfa9b2e5377bc8db1f520b2924946fd",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "argenti",
+    "fixture": "argenti.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/argenti",
+    "captured_on": "2026-12-05",
+    "source_sha256": "207429663c5fd3982563092516ae1027ddf85f8d5ecb75fbca64dfe959f9d43e",
+    "fixture_sha256": "f28ae66b5303ec09ed2b321aeaa0c8535726308e42b1574f0367a57c24040e9d",
+    "compressed_sha256": "0eef12058cd9470d41fd77c43be14b008dd40a3e2f911455fa3ddc59b44e4d83",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "arlan",
+    "fixture": "arlan.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/arlan",
+    "captured_on": "2026-12-05",
+    "source_sha256": "5377058fe14b5434f57cb493f593692052f41999aee6d4703730608498e7cf0e",
+    "fixture_sha256": "4af46ef2b432bf31ef874ac47346246afcd260e05a0229c05e85fb116cb7aef8",
+    "compressed_sha256": "b187413f404091a61dda148be497c3712cb81d1339ad8481e73870553e45654c",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "ashveil",
+    "fixture": "ashveil.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/ashveil",
+    "captured_on": "2026-12-05",
+    "source_sha256": "dfdd2504bfb4aecdce949e1820fe9ae040d11658c561e8b92b50f99dec96b61b",
+    "fixture_sha256": "2a83b9e3c55ef6b0ee9e37523bbc16f5553926e8a28fe8924b153a8e9d2b3e92",
+    "compressed_sha256": "00b5323b9955a7dfec1d559b798260b887ec84e90147bdeb87eb70e364dfd16b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "asta",
+    "fixture": "asta.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/asta",
+    "captured_on": "2026-12-05",
+    "source_sha256": "1d7701af31c3fa40a22b989afee24a0e518512e1ada1ee6bfa8839d927cf74d3",
+    "fixture_sha256": "7a5685af5d842bf40cea5ad3411a29f0918a29209c00b14239297ad31f4035f7",
+    "compressed_sha256": "074715799756b58adb13fc1ea76b9457abb45408ba6cd2c99779f746e6d06ea1",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "aventurine",
+    "fixture": "aventurine.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/aventurine",
+    "captured_on": "2026-12-05",
+    "source_sha256": "4d09a20be989f341bb5dc72d978320a9c419f2f6725090d5872828e3649d79ce",
+    "fixture_sha256": "d6059bc384320101768e0b3ac55415ec446a79e4f52220c4a2a6c575ace24771",
+    "compressed_sha256": "4da986ad77f37b127e164041b32062af36dc08c3a81ac67349552ea862792dc5",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "aventurine-waveflair",
+    "fixture": "aventurine-waveflair.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/aventurine-waveflair",
+    "captured_on": "2026-12-05",
+    "source_sha256": "b8c7edab5303c4efe50cf335c5d1a285f06fe4c937df776a9bfc5fa15920b444",
+    "fixture_sha256": "50ff5a23965f7290ca5edafde5ecf1dfd219e0995358e641593d15ba580e0b89",
+    "compressed_sha256": "f86a6bdd1437a8233928ebfc61a16d0e89743b631f5f647f699dc0a0408f6d6b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "bailu",
+    "fixture": "bailu.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/bailu",
+    "captured_on": "2026-12-05",
+    "source_sha256": "4698520d6a7f6eeba68c20dd10936c9b0ddbdcb7a6f8e3c9a577d7f23626daf9",
+    "fixture_sha256": "7b8ba0eb8228f95b99aafa3234b05125289feda2b3933885c01f36f5f76e035d",
+    "compressed_sha256": "0042538fa457c1dbebb0ffb77a0b1645faeac758be25d7ef1a13e6746ab74567",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "black-swan",
+    "fixture": "black-swan.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/black-swan",
+    "captured_on": "2026-12-05",
+    "source_sha256": "0521ab71ca9c14bd858ed6d86edec88d6b931b7fe633fb496db141f682ad1bc0",
+    "fixture_sha256": "fb81d551670d1b55fd2c33f97ef18986c8e692398fa47a2caa3bc2e2d6f32cca",
+    "compressed_sha256": "f09db93f7865fc7d75022637e62ec1b63ceaf5a10fabc1f734d53cc65d51f2a1",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "blade",
+    "fixture": "blade.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/blade",
+    "captured_on": "2026-12-05",
+    "source_sha256": "49fdf4dc88bbda43eabab50ca179c03dc27ad683917826a1cbecfa496f5e5247",
+    "fixture_sha256": "9964d407995e835761118d8aa771e7096012e78dc3bfee9bcb7451e085f5203d",
+    "compressed_sha256": "116e5f42060ce55595a41f037b9bd5252f85e2ac8ce7b25923d80f65892ed26f",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "boothill",
+    "fixture": "boothill.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/boothill",
+    "captured_on": "2026-12-05",
+    "source_sha256": "fba303719af948af2d43599e48065d35afa5055164dce1f412a2a446a5efd85e",
+    "fixture_sha256": "0550f4478d39c5fc70712327f54318e1aae7a0909c6af0f9498baa7a240459ab",
+    "compressed_sha256": "be67fe2b5886b4c88fa6789540cec372589b899b4e98faef777dc4e1ff82c9d0",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "bronya",
+    "fixture": "bronya.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/bronya",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ac151a555314f6be50b633978cd8c22accd1cfcd70150e1f2289a41ae010a993",
+    "fixture_sha256": "d7b7a1b311011c38b3dc60d649bde319ce80b1ecf40bfca62b4823073eea6af8",
+    "compressed_sha256": "1a8344f1d61562ad0988cd8d1d4b24cc2898ac089ae729963bfbabeedfa51bcf",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "castorice",
+    "fixture": "castorice.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/castorice",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a192b3678049184e8780597445a9dc04cf9c889f53d7f9a78b963d61f29d5c3b",
+    "fixture_sha256": "7ed06c3ba641fe798741e15a3783ea707c1f315a1420e38d0f08a9bff4c86b38",
+    "compressed_sha256": "d569e2e776eabc0c1d1f2c9d3883623079d315bf976604d71b6b1d01e50455b3",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "cerydra",
+    "fixture": "cerydra.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/cerydra",
+    "captured_on": "2026-12-05",
+    "source_sha256": "d37b01dbdfd7bf77edc622dd25d6bd6a0db9366e11ec6af1333010b6082eebd9",
+    "fixture_sha256": "78113b34de25cac1b936786d1f7ded50c3ba0a6c98880e36bde4a92827337cf3",
+    "compressed_sha256": "72849b9e8ffd6fc5d96db0c1593ed207c1e8e0460725bc877a12925b9d50611c",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "cipher",
+    "fixture": "cipher.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/cipher",
+    "captured_on": "2026-12-05",
+    "source_sha256": "9a123a573df652198acb111fd873d7e2144af7d08d824c76a7116e05c5071ea4",
+    "fixture_sha256": "6be3441789b4402b5ab6f8dba4621f433dea457512aae8ab65e83174290f4415",
+    "compressed_sha256": "f6aacdd6777acaa0170d96015870c02522d37761e858ec1786ae602e9f4747d6",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "clara",
+    "fixture": "clara.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/clara",
+    "captured_on": "2026-12-05",
+    "source_sha256": "829d35dfe5e584d719cc1e48eb5be40045eb6a1c705d61067f2e770b80c10532",
+    "fixture_sha256": "df69cc4a013f0709530e96c8bd00018a4f38a1a3576a2946556feff173b7228c",
+    "compressed_sha256": "4981d7ee11373fbc04409eac5bd0feee91e5e8ccd53df8e88a5a148d82bdf7a8",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "cyrene",
+    "fixture": "cyrene.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/cyrene",
+    "captured_on": "2026-12-05",
+    "source_sha256": "1fefda8330ae679003141979a00c91ee7f5f252189e20401c7186dd0cb76f2e5",
+    "fixture_sha256": "d7c2c79d9817f3c3dc841256174b14af8fb87cc82c06b068108f74f04bbeffe0",
+    "compressed_sha256": "e1498befa049dee972a57a681f80c1415f74d16046d90c536bc3701353270340",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "dan-heng",
+    "fixture": "dan-heng.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/dan-heng",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a7687706f94c8b4a274cf4143cfb8b8d07baed68df574b77d461e273a89bf7bd",
+    "fixture_sha256": "717e68e2680e6c04860f0f2ac100c81a7342435c5261d917626f3e5e721a5d31",
+    "compressed_sha256": "bd8863b8f4b29c72038f641eb1d17f24f52ceec6a676c10e15e13714806ae6fc",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "imbibitor-lunae",
+    "fixture": "imbibitor-lunae.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/imbibitor-lunae",
+    "captured_on": "2026-12-05",
+    "source_sha256": "beed33dac8d2cfe3e232c7148d8b87a514d6f9129518a54b6ebe738bbe9cd22b",
+    "fixture_sha256": "46ed79af42fbac35529bc4143a51e064e0837ea2c499821b2914ad9d8291cf0a",
+    "compressed_sha256": "6ac428ce203d935f467106b45127660eceb8789d7188f6bbd4d6447f3f326b8a",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "dan-heng-permansor-terrae",
+    "fixture": "dan-heng-permansor-terrae.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/dan-heng-permansor-terrae",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ca48b57dff2d85a69185dabdf1a4d12a93da4735ed10dd7e836ee9eedd5ea13f",
+    "fixture_sha256": "9c07ccc32e0884ec23b148737a4043251b3c7f3f0ef3284ac82b588347149df4",
+    "compressed_sha256": "dd9026fb800497cd904224b31a33b3312c75caf0d6f7090c513d8165600c6e5a",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "dr-ratio",
+    "fixture": "dr-ratio.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/dr-ratio",
+    "captured_on": "2026-12-05",
+    "source_sha256": "106d1d1300e8e45b72419a8081e970b136c77962f1665a686a8005764628320d",
+    "fixture_sha256": "8dbc1e9937158160ff79873a2ed9ea7ea6565122b17a395c79594e6805bcccb9",
+    "compressed_sha256": "e98e0d18099e40c1bc55b164cd6e90be8cc9dbaec4bd288899c1417daf0762c3",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "evanescia",
+    "fixture": "evanescia.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/evanescia",
+    "captured_on": "2026-12-05",
+    "source_sha256": "e95d4e84c164efa7a2b2a06eba6eb074eb2028464614d6f447b138862e655a81",
+    "fixture_sha256": "8c2d3ed6d8670cdc36baf1a293b9f80ad6135f8bb8417e8adc4038f69f163cb9",
+    "compressed_sha256": "a13a616196fe2ca8ae617279f0119d6a3eebf010dec752fc4eeb1794534d3e74",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "feixiao",
+    "fixture": "feixiao.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/feixiao",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a8cfb466d56749bcf8d1667bbe3de7e0693fb058db047af0cbe0c48f145bbedb",
+    "fixture_sha256": "23f45b1a94fbd50980e182bd3ef3995c4a21e344bc8a42105571e8c530ae8a1e",
+    "compressed_sha256": "ad6a844949a0c4caa982fdf2250526672f6d2ed66242b05d859642cc236de0ce",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "firefly",
+    "fixture": "firefly.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/firefly",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a710b9a66073673a44b1891356db8847a3734e3fcfc8116e468e487ac09cf28b",
+    "fixture_sha256": "77b0778aad4a67c6ae54f79a1b4924180d592acc14811ff4fbc3060da367aebb",
+    "compressed_sha256": "275714853b7667a188af17def9c906ecb2fc941a30a66b7dcd0f7a2db0310b2e",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "fu-xuan",
+    "fixture": "fu-xuan.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/fu-xuan",
+    "captured_on": "2026-12-05",
+    "source_sha256": "8e4110d0571ba3e75c7677ee8134693e0954076cc5f59b4ffcbb1cee5c29f09f",
+    "fixture_sha256": "984581d99d107149b98c85211af7207c64eb834d503b43c546306887c853ea2f",
+    "compressed_sha256": "daeda4132b1ba9c9e851ceae84890b5fd68b79c701d0630ea5210f4d2df95ef2",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "gallagher",
+    "fixture": "gallagher.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/gallagher",
+    "captured_on": "2026-12-05",
+    "source_sha256": "2e0534e8803d128ce26309f647dfa2bc22e7389269b3dc7cb15cfcf9559b8d39",
+    "fixture_sha256": "c6f568c1153879d88b6bb83c5792cd55959db6806b8d6b1ee4ea6d470bc515fe",
+    "compressed_sha256": "eba60db395838219d50e95bcd909c2adef35b7b61c56a9abf25a54c52eab145d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "gepard",
+    "fixture": "gepard.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/gepard",
+    "captured_on": "2026-12-05",
+    "source_sha256": "8f2ba68469622069bbf4ec1101a6e6898ac1893e1a228f62fcc9c48a1b685439",
+    "fixture_sha256": "5a6594f9e87a86a76dd7727fee2205ace587268eae420764f0d987568a033fe1",
+    "compressed_sha256": "e94e3befe74751f7cf70dd588683057e9f962d39b2ff30683572fb682c691417",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "gilgamesh",
+    "fixture": "gilgamesh.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/gilgamesh",
+    "captured_on": "2026-12-05",
+    "source_sha256": "cf23952305cdbc1910aff1794f46eb2b91aa2468634af0c1eedf193694241c0d",
+    "fixture_sha256": "3a8a0f3b10a775145cfebb3ac008234ab37c6e80107a8ad73cddb991b1f87173",
+    "compressed_sha256": "c2fe9b0040789d31672075c8ae7a60ab08660e09f9c5b84a952b4cbe98eba47b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "guinaifen",
+    "fixture": "guinaifen.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/guinaifen",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ade81f0474a0d7487fb04f7e64e716869e67827c1165060b3b7717b1b0d3110e",
+    "fixture_sha256": "3474cec6de55173af2415dd383727846b3022345bc72824e0cb8ce1fc424528e",
+    "compressed_sha256": "edc1c4c2a9ae5627d169bd511caeaec4416997b4f2da06b931c9b7a24712dab4",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "hanya",
+    "fixture": "hanya.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/hanya",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ee6a87bdaddb10ec111c47512adc63d334ac9be69795f6b26c759c8bc8e0e5b1",
+    "fixture_sha256": "368b4facc1c6fdff497b192c63f1d0ecd26f82fb204ca089ef244e0b3d5d2167",
+    "compressed_sha256": "16a35346812c5ab8d8c1053fd8043a344809758449a3a89c32381db6a69a3299",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "herta",
+    "fixture": "herta.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/herta",
+    "captured_on": "2026-12-05",
+    "source_sha256": "3d4819720645cf85276069b0af79e4ad3be9cbfb7b9eabe29da73d5f34287efc",
+    "fixture_sha256": "b4de3689d969c5772e409b8bef9175e648ba9100e4cbaa3475b0d9eaa6c8529d",
+    "compressed_sha256": "188e9868fe86e54acc9814513297887798abf2f220e500077ecae5edc165ede5",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "himeko",
+    "fixture": "himeko.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/himeko",
+    "captured_on": "2026-12-05",
+    "source_sha256": "aa931ebc1e74dde728eb5c30939579f41721de9403f608f716930572049677e4",
+    "fixture_sha256": "b49470173383d989f9f7ef72b87d62b44fdb0e211f00252637da0cc1eb6984d7",
+    "compressed_sha256": "3c3e478e3b94b146c8be70b1b78a25702b76b77508b8db000a6e472cd38710c9",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "himeko-nova",
+    "fixture": "himeko-nova.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/himeko-nova",
+    "captured_on": "2026-12-05",
+    "source_sha256": "547ee8d0a9f4708e15f77212aa93711f68d8ced8c0a21c73376f52197ca2c196",
+    "fixture_sha256": "cde413aaf8dc83732e1e1d4836b31d93ba99842a29de7602cbdc87988cb4c401",
+    "compressed_sha256": "597f1611eca9063239b9cccf18dd32f9998c8318c7d64a203cc08bd569dfa059",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "hook",
+    "fixture": "hook.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/hook",
+    "captured_on": "2026-12-05",
+    "source_sha256": "e0c0ea244b66d07c11fc1aa2e936b7703e2d70486137c27e4a6a52f5462e3a52",
+    "fixture_sha256": "0afc44c5be91ebcdab34a5428f558cdd935974a0742a6638db32a434d3a3d6c7",
+    "compressed_sha256": "bf2e270e85d34eabc519fbe24a0852f8661bd2b5f8b4e2af1a15e55441f2c975",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "huohuo",
+    "fixture": "huohuo.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/huohuo",
+    "captured_on": "2026-12-05",
+    "source_sha256": "1589ab929a0092efc86cbf9e796c33959a689267ce0c82f567b0279218555703",
+    "fixture_sha256": "d7eec905873f79f7a75fb74996781487b4ced52a6a3b29b3bc56de1b6fbe4352",
+    "compressed_sha256": "1f8cd2510eefc1165c3f900a648744097e29500687967360b08b464773c83bdd",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "hyacine",
+    "fixture": "hyacine.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/hyacine",
+    "captured_on": "2026-12-05",
+    "source_sha256": "caf5c2814a15cf137e7c7d219fca190a0b7c880173995c9cdf975749e3c1d27f",
+    "fixture_sha256": "d320b7c1565004555d79223ad977df3f713fd4e9f7d7c20e96a73a0d71c0d7be",
+    "compressed_sha256": "f2d64d223fe129659255bec66882bf186af653c514feb57109ab7e08291e16af",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "hysilens",
+    "fixture": "hysilens.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/hysilens",
+    "captured_on": "2026-12-05",
+    "source_sha256": "6ca6c7b7f03cf23ffc358016fb4f5c4b24af05ad7197efcd4a620e690a6e9850",
+    "fixture_sha256": "634b0047c3c87d91c6ab640faaf27a9714425d1414d90f3f1acbe7d03b3844e8",
+    "compressed_sha256": "6a484d411dee2b074225c814ca5b1a6021e069de8f782c845dc31b4061b14af5",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "jade",
+    "fixture": "jade.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/jade",
+    "captured_on": "2026-12-05",
+    "source_sha256": "57707fa0badb0ccc59849a83319baa2a29b0bf948beedc9a3c64b0cb772a4053",
+    "fixture_sha256": "5ffe0c714e61842653a01d8e5bacb5efee4bc4386f4e117e64bd17308485d587",
+    "compressed_sha256": "36a56b4c07934d03e89564b2243838643bd8b1fd9d60f43a7c2b1e71f6527b4a",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "jiaoqiu",
+    "fixture": "jiaoqiu.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/jiaoqiu",
+    "captured_on": "2026-12-05",
+    "source_sha256": "6254acf4615511e74d18d0fed54d680293e5cf98da26bb12ee5dfd82f9197ea2",
+    "fixture_sha256": "9d4ebfd581c33d934510521a17bd485074a78994d0b98d59ea300a91530532af",
+    "compressed_sha256": "a8699c07eb0647acf16e95f382e7493413c900b900ee87cc489314a899e4c2ca",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "jing-yuan",
+    "fixture": "jing-yuan.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/jing-yuan",
+    "captured_on": "2026-12-05",
+    "source_sha256": "c2746d98104e98040c7ede0dd3b86de6ded3c3df13e3488d0acaa6a48fc27993",
+    "fixture_sha256": "bee1922762363eaa46f4397c79c1d9b6236ac19837486dc1090c7911cb8e6c17",
+    "compressed_sha256": "0536ea109ef7725dba36932b8a4c7bfb54b8691056945754eb75e499da0afd6a",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "jingliu",
+    "fixture": "jingliu.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/jingliu",
+    "captured_on": "2026-12-05",
+    "source_sha256": "bc82d32c57c19f03ef790829fc0c632d4e3aebfe48e526177c08672359b752ec",
+    "fixture_sha256": "8e409f088ec481ab212d10e689dda3f101cb4ed8b1285356ad9f4d89ea1c1232",
+    "compressed_sha256": "bd7325e1c9666b2484d3e4e41aa8f4889a96a3d49a46f17ddd4ce623f2069d01",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "kafka",
+    "fixture": "kafka.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/kafka",
+    "captured_on": "2026-12-05",
+    "source_sha256": "fb307431aab35f4e013f44283c44c04060cc8f028be6835b2d9ac9867604a080",
+    "fixture_sha256": "ccbc3cfb084b50b876929ddba58098c245d60e44080219f4f23498a1dfae1d85",
+    "compressed_sha256": "2e6a83907f0405fb1591716ed997968b9019da9ccdac9c4e4b735ebf8d29153d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "lingsha",
+    "fixture": "lingsha.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/lingsha",
+    "captured_on": "2026-12-05",
+    "source_sha256": "d26d83e5a49abdd8079cbe987c60980caa07e34ab07cd46b1f5d36d576ae9112",
+    "fixture_sha256": "df2c43fdbf4f47c299d492637683f87699ba345cc842430649b963c78b5d81c0",
+    "compressed_sha256": "3f59d8b8561df89b9dab43ffd2989e6e9f3d6cf15d1206e18e186a40ec9ccbc8",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "luka",
+    "fixture": "luka.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/luka",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ab094386bf0795332b9a50c5c75c0042f71fa27544bee99c8d67304eefec7a08",
+    "fixture_sha256": "35c7fb0c777f0a946abf5109240ce4842fef9b4dd7d932f2d49004aa26713e8f",
+    "compressed_sha256": "b86ca96f817b8a45d08d3f7a5ed6ce2d5335fb93f16bea8f2ea751c0dda55263",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "luocha",
+    "fixture": "luocha.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/luocha",
+    "captured_on": "2026-12-05",
+    "source_sha256": "9606b8ba239ea333034064c4490a4f0c150fdd598cecee607354495b3f9237ed",
+    "fixture_sha256": "b66c6bf01d2e54c941bc4c8ec24ca4de6d80137ed39b6b8aaa6ebc9f4a2a1e70",
+    "compressed_sha256": "55f958ac101ff84d7e92e08954853488736f461e9caf8e1a3e16a414aea2c3fe",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "lynx",
+    "fixture": "lynx.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/lynx",
+    "captured_on": "2026-12-05",
+    "source_sha256": "af01bec9f9932cb86fe0da773916f95f5fc1351c071b68afd002410c678ffde5",
+    "fixture_sha256": "bd39e5f898fb5d56d0fc7c724bb14adbc982585417c776ca3e9c6e5c8e9112b4",
+    "compressed_sha256": "c82fc0d08b227332d22d0580e185ea80aeddd4647d795285d28ffb2c24698970",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "march-7th",
+    "fixture": "march-7th.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/march-7th",
+    "captured_on": "2026-12-05",
+    "source_sha256": "0950c373b62f6351a390748fc92e5a1fcaf5bd846a5482f0a9283b449c0939bb",
+    "fixture_sha256": "1119b8de88a46084e2e02938494e978781ab8b5c223e85eb8991c1186bac7ca5",
+    "compressed_sha256": "10b19e684c91833e2fff1d989bdac034ae9df245ab054812bf12b649cf82bdd0",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "march-7th-evernight",
+    "fixture": "march-7th-evernight.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/march-7th-evernight",
+    "captured_on": "2026-12-05",
+    "source_sha256": "2e94cb57f3c63ce722e9797aca875208439eef77ddcb97679e085cd25802fc3a",
+    "fixture_sha256": "ad9eaecf65e49d9a4f1c49701a22cff69ce86008cf09da3fadd636b714ee06d7",
+    "compressed_sha256": "af582362df1445589431346b26bc74c44f4d6cb2d67cd847373e3fe69d9f944b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "march-7th-swordmaster",
+    "fixture": "march-7th-swordmaster.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/march-7th-swordmaster",
+    "captured_on": "2026-12-05",
+    "source_sha256": "2d79e0684467580d125003a4751a7ea11a34f76f90dc671689abed08079a46e1",
+    "fixture_sha256": "229a38ff246c8aa126d4462db6ae0fd611a89f41be992c1b372ab35176301a54",
+    "compressed_sha256": "ff2d3b59505a6966e06e32dafdc3c2efc8b91af08b357c2b12b45b1cd9e0d6cd",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "misha",
+    "fixture": "misha.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/misha",
+    "captured_on": "2026-12-05",
+    "source_sha256": "38a0e34d3202f4cda175cfe3b74c6fe6f0d821e5e6e0f3894991a0408ecd1f85",
+    "fixture_sha256": "e95c01aa916bf96cb351d11d604479d565cbf1a711df5aa50961ba83885034b6",
+    "compressed_sha256": "0a9680e40c23d1779d6ce25165e20054877b4e31cc43e666f8026b7d6065b6a3",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "blade-mortenax",
+    "fixture": "blade-mortenax.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/blade-mortenax",
+    "captured_on": "2026-12-05",
+    "source_sha256": "84c1a2c1ea7f3e64eee5efc7108821988ab88cc5e21352e0cec2494b84db13fc",
+    "fixture_sha256": "c5628a8318c548cc25e99a6eaa8f744644a6042be721a4a83dd36db2f8b52e83",
+    "compressed_sha256": "80b7af7b7f7a9f3bac845e8aef1436e0021bcb155a8b5b0c491da6f7fb9560e7",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "moze",
+    "fixture": "moze.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/moze",
+    "captured_on": "2026-12-05",
+    "source_sha256": "0f8e5a4861434d6107febd690ee49bfa10dd3179e9d3d76ff49663ae2ad11d67",
+    "fixture_sha256": "0244abcc23de4a45230e3f40e11dfab61bcc7f47088343310672963b8d0bf9d6",
+    "compressed_sha256": "179174c4283f07252aba5c91783dedc3633b6f9e014e528ce293966c3c819389",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "mydei",
+    "fixture": "mydei.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/mydei",
+    "captured_on": "2026-12-05",
+    "source_sha256": "54f0df0ef985b8a195d294e27b2a25a9f10d8937a4a15dc0b3f1f4c5bd376b5d",
+    "fixture_sha256": "a552d3ee8bca43fccc659511e8f0b5b400315c93237ac6a9a16143744f1c14cb",
+    "compressed_sha256": "f8ecc494093529013ff3146f98d142d2e1fde3c5775772d4e46a4e122fb7a909",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "natasha",
+    "fixture": "natasha.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/natasha",
+    "captured_on": "2026-12-05",
+    "source_sha256": "9086b86a3ea7770619e2f934a3f84e28e5f1f1237849fc5cf8938ff5a7e04cfb",
+    "fixture_sha256": "406ca2ff81ad32b285dee5ce1c17defd12b03bdba1f6b9b0e22ba07c7dbd73c3",
+    "compressed_sha256": "41686c724e35993b3a0aa5c3d472aa38354fb5cc4373558a3e434ae48313f2db",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "pearl",
+    "fixture": "pearl.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/pearl",
+    "captured_on": "2026-12-05",
+    "source_sha256": "9be49dd3de09dacd437d53656b03c8ebfbf3a52bf706f534ec105664342f2be1",
+    "fixture_sha256": "ac6994ad2bbd757a1b8950ec7b8333fbb5d11da0e7e055902ccae4850371d16c",
+    "compressed_sha256": "322ebdead3a4af27de536b96c3ae0171fa762dbee1c8708899873f59706904ec",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "pela",
+    "fixture": "pela.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/pela",
+    "captured_on": "2026-12-05",
+    "source_sha256": "75926ed7cfb99e3dd029d5906bd7cfc2cc0d2ca7c4a5cfb42f8210a1920d26c7",
+    "fixture_sha256": "0eb75a9f31a34cda89349d527810caa5c352d25799e7baa443fd20dd81b9bb18",
+    "compressed_sha256": "e4383882f731e4d362c41c255fa803b30359228a37886c61f9d22dbd17a4bd86",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "phainon",
+    "fixture": "phainon.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/phainon",
+    "captured_on": "2026-12-05",
+    "source_sha256": "fdd4041184fea558da3d8a62e76dfcd4612966d965d081d7e640372eef7ad338",
+    "fixture_sha256": "30921ffca4b708273b3098a9afdeabc1a15fa04ab342c3519207a61128bd7b3c",
+    "compressed_sha256": "a7dacf7dc492c347dfba6fff567e3150b812ad09a7c3864cd1915a985712ec51",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "qingque",
+    "fixture": "qingque.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/qingque",
+    "captured_on": "2026-12-05",
+    "source_sha256": "c087a948501ef861ed06bb46f2c3f24cf574b8aa91736819e820c51684c3e25a",
+    "fixture_sha256": "ba6e7b6e6ea2472292d5b5ced9f95d4c350b8cff9e2fc1507a398bd2800324b5",
+    "compressed_sha256": "eb6a7d0d4ee1d9ed80b6c0c69b50267a9307fb74e8ae05c8fd6c8b21823d7a8c",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "rappa",
+    "fixture": "rappa.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/rappa",
+    "captured_on": "2026-12-05",
+    "source_sha256": "c74352e1c94981fdea35e8afeebeb249047a633e12e06ca8bd552d3d9fc84050",
+    "fixture_sha256": "18431bc5e1fcf502365f4fe59817ac793b199dc9d1fe41f6d98af574c4343c8d",
+    "compressed_sha256": "75a0cca55280b97a13d6ee572b56dad12fe4b081741c17277ac46c54fd519c5b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "rin-tohsaka",
+    "fixture": "rin-tohsaka.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/rin-tohsaka",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ac291241c36963475b0828428c0313e2a94f835305106c6e02e3d7c246a6c42c",
+    "fixture_sha256": "0ed4ba027d9a8c6a4fa89928fa939b0809b0113c02976d73d2adfe6b254226ab",
+    "compressed_sha256": "8985e65a17e999cf253cc429137139f59902f1524b8dee98aa81888f26da0a35",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "robin",
+    "fixture": "robin.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/robin",
+    "captured_on": "2026-12-05",
+    "source_sha256": "139a285c0a171444d7cd5e84753a17f2c8caa5bf4e718dd3366961e3722e4547",
+    "fixture_sha256": "b4cfe74ea615a698af16a50520bb1ea8189a21bec57bc3466e54816912f937de",
+    "compressed_sha256": "e677cc001c019cca28a86d407a984d33df289de87aa10bf1a911641ec67d018b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "robin-summeretto",
+    "fixture": "robin-summeretto.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/robin-summeretto",
+    "captured_on": "2026-12-05",
+    "source_sha256": "f28318196823f80f264f12d7c81d45dc76a1216b25d06a55fcfe3ef3bb978ba5",
+    "fixture_sha256": "ebcef0d48ba9c773a52519c119f21e02a7cafe31c9a80c5d7b06c702e309cdc9",
+    "compressed_sha256": "98e6232b7e0538292c2c5ca29a0c24e48098fdf4854f3bb5fa8ea83e7c09e2de",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "ruan-mei",
+    "fixture": "ruan-mei.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/ruan-mei",
+    "captured_on": "2026-12-05",
+    "source_sha256": "e45f9ac9b8945ac98936fba9fbcdf5858a702d3ad63c318960d14283b7afd820",
+    "fixture_sha256": "277fea78b573abaeafd3667dd36103510b71fd4880d86237bb79b9243bac7cfe",
+    "compressed_sha256": "6760efdbc79158a99c899928d849ce895f2807e061f82c70874d44f65c777664",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "saber",
+    "fixture": "saber.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/saber",
+    "captured_on": "2026-12-05",
+    "source_sha256": "db71da6eb17af62b46f1653ec092275045c71c9075d03d22fa731c1f95a91398",
+    "fixture_sha256": "7d15cacd668559a32584c7ec3803ced8ab020cd2f84c98ee6876eb7f723d7a1f",
+    "compressed_sha256": "ac400c8a8ae25e5f026c5414ae4dd573da72f1c128749a77f8da9412dd95d43b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "sampo",
+    "fixture": "sampo.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/sampo",
+    "captured_on": "2026-12-05",
+    "source_sha256": "cf832e0af815c4d1ecb71dbd68830f5af91ad9d7526b771fa1d2a0de2f7ef2cc",
+    "fixture_sha256": "5c7464a650bf25e2e9526dcf648b830c1a964ade96d57558042b3b984c017a13",
+    "compressed_sha256": "baab20376d2abe355f2bda52555d52f7d3fb70e77405464f61350b8ebcb6f4f4",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "seele",
+    "fixture": "seele.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/seele",
+    "captured_on": "2026-12-05",
+    "source_sha256": "1fb2d8001dcd000c39522608be16dd9e748e4400572c947cbf68a9be117c4ab9",
+    "fixture_sha256": "a25287e920f4bee89455cc481de8ee0dfffac6f68d8f82b8a2b535d1d45f3b80",
+    "compressed_sha256": "1e05d694ca1bdc311e119ec424f5896452f89867044c28c06242b53773a80119",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "serval",
+    "fixture": "serval.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/serval",
+    "captured_on": "2026-12-05",
+    "source_sha256": "f4662083f5524728a681d191bf5e49517be0587234ab5adcd58fd073bf6de8cd",
+    "fixture_sha256": "9845ebda58f26b80db386b97ba07a5d620dcb21df967c3adb4255be7c938e302",
+    "compressed_sha256": "8bc12fec40f3c31eba229c73a6f24531805dc398f263380565af8a05d87ccbdc",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "silver-wolf",
+    "fixture": "silver-wolf.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/silver-wolf",
+    "captured_on": "2026-12-05",
+    "source_sha256": "70d5694bb3ea5a9227c04619e46506e10e049d5d291350222a663bd51f159651",
+    "fixture_sha256": "5bed006b706d6794d0c2e4fdf01273426c39007f59a0f46c2b85ba91128709a0",
+    "compressed_sha256": "2dd4555342781bf18034e9ec26faa738b19b77bf550ebfa8a36b19b5a1c6d100",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "silver-wolf-lv-999",
+    "fixture": "silver-wolf-lv-999.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/silver-wolf-lv-999",
+    "captured_on": "2026-12-05",
+    "source_sha256": "8bded91a2ed655b80043b911c1f26a2e6d029ec2822bc3037481b073acf11cb5",
+    "fixture_sha256": "bc603a8c747f804f0900628828ef5a003309d1015819d702a671ee000ccb11f0",
+    "compressed_sha256": "6e5614d54ce9b2e949164fbc11af1d59c3b32fab23c5ecde8404db9756df82ab",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "sparkle",
+    "fixture": "sparkle.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/sparkle",
+    "captured_on": "2026-12-05",
+    "source_sha256": "85ba3ac50defb061a0e42e3c69974cb36993e6bb50134b63b6f9178cdaa0c210",
+    "fixture_sha256": "a6c67dadb80df624f8d25b897f82d64aae07961b9e880946c1189f9841211b3c",
+    "compressed_sha256": "796f9f9a77c824ae5f1437df8a08bfad4759ad283550b53cbb8419427d0bab1f",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "sparxie",
+    "fixture": "sparxie.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/sparxie",
+    "captured_on": "2026-12-05",
+    "source_sha256": "dc58ffdada46248b1cb0f6ae5d0649090eb6aea93825e39d8ac300ed1e16e6b9",
+    "fixture_sha256": "7e7e7886722be8a33690c4b81d64855e452d8e3eb04c024bf96f9ff89976a3e9",
+    "compressed_sha256": "fa201f8dcab1564edf1a3ab6db6e7254f352ec04d3959158c69c441359bada3a",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "sunday",
+    "fixture": "sunday.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/sunday",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a12b21dc54fedd0231c0ba0d422ec44762f6ffa4b6c905dc41f813e07a2e6898",
+    "fixture_sha256": "034b4991dac41000a8b0301df949b98d768d358ba0543fa78c84f6d60c72324b",
+    "compressed_sha256": "d7b6ef46ed18012a96e770941d06366036e3164217fa3765d71d3282d779ddb9",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "sushang",
+    "fixture": "sushang.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/sushang",
+    "captured_on": "2026-12-05",
+    "source_sha256": "c3dd224b40e1f5ca59a0cdddc2553decccf435df055f57cba8760ce11388b6e1",
+    "fixture_sha256": "7bdda0acf051e8ceced472d8155108d77598641999a6a3137703729b6a824cab",
+    "compressed_sha256": "ba12dd91856514d9bfd5f3b5289175e68303befc9ef2ee7cd64691dc8340d8d4",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "the-dahlia",
+    "fixture": "the-dahlia.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/the-dahlia",
+    "captured_on": "2026-12-05",
+    "source_sha256": "d73559a6633218f67838c629b4cbcd6e71fabc35cd1f56f8e95f9404e2564a6f",
+    "fixture_sha256": "8e87c4ede98aee7a5a0d56e5ee4725a79bc80d4bfc0f2d8e0020edd3302230e9",
+    "compressed_sha256": "e51aea0bc9a53b9e4a5fe7fd21848fd249bfac5e5dedd0b4566b33acfea8b4be",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "the-herta",
+    "fixture": "the-herta.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/the-herta",
+    "captured_on": "2026-12-05",
+    "source_sha256": "bb3e704a8afaaad48bd158e9fd0f71acef07eafade4b857f1fc8f72a60650306",
+    "fixture_sha256": "432f57d009c2676a84dd3b97ab425a768f65b12d278bdbe8dec76b1f3d57d29f",
+    "compressed_sha256": "d2592a6563a5114c765f62ab1ab500663f1549c6244908ed9c8c712efe36b0d9",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "tingyun",
+    "fixture": "tingyun.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/tingyun",
+    "captured_on": "2026-12-05",
+    "source_sha256": "c0398c8ab3be209811900703bd570608bc5bd9588d98ce72aa5b48dd4b7bbed0",
+    "fixture_sha256": "ea42577c68ea1ea974a2aa3e21a77fe597407d7691b24da4ca50e1366af0a78d",
+    "compressed_sha256": "11732d2e104e2f2c93b6f529585756f5811deba34f2c955077f3dbb01c62429b",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "tingyun-fugue",
+    "fixture": "tingyun-fugue.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/tingyun-fugue",
+    "captured_on": "2026-12-05",
+    "source_sha256": "aca4e72932902aa10661a96084532b1fbbac451b4f2fb3e5d9c36478d8fc46df",
+    "fixture_sha256": "1b78c52d9ac69b40fe514e70538eac5824f1acff6980c2c0b4832b584db1619d",
+    "compressed_sha256": "1ac0da07ed84edb2435eaf9d1b4047f6ab26fe003b41e60fca137f8a7edbf35f",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "topaz",
+    "fixture": "topaz.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/topaz",
+    "captured_on": "2026-12-05",
+    "source_sha256": "298d96b310530ae11f3fe6f183cfb9a9fd2f75d0c018a03805d0c14cb0ab60b9",
+    "fixture_sha256": "58aec9628ef4961512306e8ce6ab79260f5a628d198a109837e63ac4df18a033",
+    "compressed_sha256": "0d4e71487691d7a6ffe25bb71129df582824378f989d6fdc503800f90bcb049f",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "trailblazer-destruction",
+    "fixture": "trailblazer-destruction.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-destruction",
+    "captured_on": "2026-12-05",
+    "source_sha256": "65f22b97b22d54d8666b395aa705e3fb63e303595a62343688aed296e1432d16",
+    "fixture_sha256": "aaba7db0b209f50ef98b148e1e24fe0b801967f72fc74d865c75a33fe3938756",
+    "compressed_sha256": "0d9668d32586315c3f4a9006cc9f7df0bdac1ff62068354266064029ee951fd4",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "trailblazer-elation",
+    "fixture": "trailblazer-elation.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-elation",
+    "captured_on": "2026-12-05",
+    "source_sha256": "76cf6f9ac14c68d3e57f5a0f984a2855eab103501072a2812e4542791c6760d3",
+    "fixture_sha256": "083ba0f4cd855be5fb058392fcaeea3da33db55a2ea0222a3f7d16f7214acf12",
+    "compressed_sha256": "11221850773ae7fb229b40db70d35921fa236aaeee735314173836dd36d0fc73",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "trailblazer-harmony",
+    "fixture": "trailblazer-harmony.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-harmony",
+    "captured_on": "2026-12-05",
+    "source_sha256": "ca74e5d3402b89db238887b83480e8ed26c5504d341a7978e7c415bea19e7372",
+    "fixture_sha256": "ca22ac590a11e0287914129172807d31bb4908427bba48f9dfbda1ea4d58d239",
+    "compressed_sha256": "cd2e0c2765f82b5e5f557f1dc9ab64e8f71c28863eedf26ab635bbb4beb0405f",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "trailblazer-preservation",
+    "fixture": "trailblazer-preservation.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-preservation",
+    "captured_on": "2026-12-05",
+    "source_sha256": "207c312a754ada494ac58d66630dab4aa36afc5ed88c0fead391560709636580",
+    "fixture_sha256": "760569676cfd450db4db2f46306c6aebde7e5a984b605c3b5409700c548a0181",
+    "compressed_sha256": "fbf6a1249caccd7885ecdda858ff995771de9f6ca5c57fa7b44cb8b274ebf8a7",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "trailblazer-remembrance",
+    "fixture": "trailblazer-remembrance.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/trailblazer-remembrance",
+    "captured_on": "2026-12-05",
+    "source_sha256": "28f784dcdd02a26a0332b1b256bc1d3f96bb77e316da368dc950d24ae78aaebb",
+    "fixture_sha256": "c91d8c61789ecb548e2c8d78476917be1f68ee4d85374b4035f5bc7ec10b6d6e",
+    "compressed_sha256": "a0688ec46318b490198276163805753f0d32ea655bc6d30f0606dd10cddc340d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "tribbie",
+    "fixture": "tribbie.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/tribbie",
+    "captured_on": "2026-12-05",
+    "source_sha256": "a4f1bce6b3ada412e67f9375eace33cca019e49686a96849ab1431d0a06e39a1",
+    "fixture_sha256": "0610c5303873faa2398055848301111495603ba76cb3a182c327f621252b2619",
+    "compressed_sha256": "f1b6ba98e5ba59f9a229a75c5d475d37aa37a384abf3f9571c3370c2dac91ccd",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "welt",
+    "fixture": "welt.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/welt",
+    "captured_on": "2026-12-05",
+    "source_sha256": "d7859140d72907dae5e18b8a768b35281f7953d9d18afd4ea705590da95b1980",
+    "fixture_sha256": "3adbae69eba725c92b544e8fcbb22685c45a0181876adc49b752a2c29e2887bc",
+    "compressed_sha256": "e84e390cc4d991e3da3d05c121f7b427075ed6cae85ffa3604149d1e9f36032d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "xueyi",
+    "fixture": "xueyi.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/xueyi",
+    "captured_on": "2026-12-05",
+    "source_sha256": "15054759860f834b64d5373845f9b839b54b03e9b66f17d16c2fb60971073169",
+    "fixture_sha256": "16d6ae8f7c6d0339dce9e0cb10dc42d834cd15cd57b63c7af13d55cd4afb09ec",
+    "compressed_sha256": "1ffd8d8cd06ff94de483cdec9fe30b4cb452a95118c9a2d02d799fa9c70d919d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "yanqing",
+    "fixture": "yanqing.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/yanqing",
+    "captured_on": "2026-12-05",
+    "source_sha256": "13991913c84f69cac82d6bf188d216eac83c9888c0bb0d067755b570f61b824b",
+    "fixture_sha256": "96a50d29c1af7f2fc67e5ed7c9a8c0e9799914c75c1803c4ae4a8560b11c9d56",
+    "compressed_sha256": "638a055ff58758a0b90b28103f143cfa8ff9f7f4bca5646414ebe42654944876",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "yao-guang",
+    "fixture": "yao-guang.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/yao-guang",
+    "captured_on": "2026-12-05",
+    "source_sha256": "678b77cefc2c5378631a48db6d9dca58eea67e658407fcc016c16d89f37c16fd",
+    "fixture_sha256": "389bc17725a103e430ad32b09858a17e8ff87401b3a3e9a24f9d3f2018b71c13",
+    "compressed_sha256": "4b3e276cb30c8136fc6f8fc4d66a62f42cc7e60b1ea0b28013323e95a9f90b5e",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "yukong",
+    "fixture": "yukong.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/yukong",
+    "captured_on": "2026-12-05",
+    "source_sha256": "7c36eca5a1357fd8d992b2f1d3e50eac9ad61e9959a7d03424a25df201a0ee2d",
+    "fixture_sha256": "bc89886269812390b4097da985bb5f07f54545f0f0cbb10fb3b26e43fae629b3",
+    "compressed_sha256": "379c3556e4a9d479977557c609a96eb0b2f66d3136b2083692be8f2a37f5dcfc",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  },
+  {
+    "slug": "yunli",
+    "fixture": "yunli.html.gz",
+    "url": "https://www.prydwen.gg/star-rail/characters/yunli",
+    "captured_on": "2026-12-05",
+    "source_sha256": "8e9df1f98d683cd1b3851b3843b7d0c8fd09df6130d3f5c7deaf2e71c543febb",
+    "fixture_sha256": "76047a34fec208fbbf35c0cd58e46048e0ec33fa6317413eb24abdd8a5094731",
+    "compressed_sha256": "8d4fa5947b1a09a419065540045cf5a28585833d2ff909c73e0819e00d25036d",
+    "transformation": "Preserve complete DOM and literal Flight frames; remove executable external scripts, inline non-Flight scripts, styles, SVG geometry, noscript, aside and footer."
+  }
+]

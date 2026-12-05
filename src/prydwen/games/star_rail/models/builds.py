@@ -11,6 +11,15 @@ from pydantic import Field
 from prydwen.core.models import Model
 
 from .common import AssetRef, CharacterIdentity, CharacterStats, ReviewInfo, StarRailDataset
+from .sections import (
+    CharacterAnalytics,
+    CharacterProfile,
+    ContentNode,
+    GuideEntity,
+    PageSection,
+    SourcePriority,
+    TeamMeasurement,
+)
 
 
 class GuideSection(Model):
@@ -20,6 +29,7 @@ class GuideSection(Model):
     paragraphs: list[str] = Field(default_factory=list)
     highlights: list[str] = Field(default_factory=list)
     rows: list[list[str]] = Field(default_factory=list)
+    content: list[ContentNode] = Field(default_factory=list)
 
 
 class BuildRating(Model):
@@ -28,6 +38,7 @@ class BuildRating(Model):
     role: str
     mode: str
     tier: str
+    condition: str | None = None
 
 
 class WeightClass(StrEnum):
@@ -94,6 +105,8 @@ class StatChoice(Model):
     operators: list[str] = Field(default_factory=list)
     raw_text: str
     icons: list[AssetRef | None] = Field(default_factory=list)
+    slot_icon: AssetRef | None = None
+    note: str | None = None
 
 
 class StatTarget(Model):
@@ -166,6 +179,8 @@ class Synergy(Model):
     note: str
     role: str | None = None
     snippet: str | None = None
+    members: list[GuideEntity] = Field(default_factory=list)
+    content: list[ContentNode] = Field(default_factory=list)
 
 
 class TeamVariant(Model):
@@ -178,6 +193,8 @@ class TeamVariant(Model):
     performance: dict[str, str] = Field(default_factory=dict)
     raw_metrics: dict[str, float | int | None] = Field(default_factory=dict)
     character_slugs: list[str] = Field(default_factory=list)
+    members: list[GuideEntity] = Field(default_factory=list)
+    measurements: list[TeamMeasurement] = Field(default_factory=list)
 
 
 class EditorTeamMember(Model):
@@ -187,12 +204,15 @@ class EditorTeamMember(Model):
     slot: int | None = None
     role: str | None = None
     asset: AssetRef | None = None
+    character: GuideEntity | None = None
+    element: str | None = None
 
 
 class EditorTeamSlot(Model):
     """Group alternatives for one team slot without increasing the party size."""
 
     role: str | None = None
+    source_text: str | None = None
     members: list[EditorTeamMember] = Field(default_factory=list)
 
 
@@ -203,6 +223,8 @@ class EditorTeam(Model):
     members: list[EditorTeamMember] = Field(default_factory=list)
     slots: list[EditorTeamSlot] = Field(default_factory=list)
     note: str | None = None
+    tag: str | None = None
+    content: list[ContentNode] = Field(default_factory=list)
 
 
 class TeamMode(Model):
@@ -234,9 +256,12 @@ class SourceMeta(Model):
 class CharacterBuild(StarRailDataset):
     """Validated build input preserving source conditions, review state, diagnostics, and render data."""
 
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
     generated_at: datetime
     detailed: bool = True
+    profile: CharacterProfile = Field(default_factory=CharacterProfile)
+    analytics: CharacterAnalytics = Field(default_factory=CharacterAnalytics)
+    page_sections: list[PageSection] = Field(default_factory=list)
     review_sections: list[GuideSection] = Field(default_factory=list)
     review_ratings: list[BuildRating] = Field(default_factory=list)
     eidolons: list[SkillInfo] = Field(default_factory=list)
@@ -252,6 +277,7 @@ class CharacterBuild(StarRailDataset):
     main_stats: list[StatChoice] = Field(default_factory=list)
     substats: list[str] = Field(default_factory=list)
     substats_raw: str | None = None
+    substat_priority: SourcePriority = Field(default_factory=SourcePriority)
     stat_targets: list[StatTarget] = Field(default_factory=list)
     stat_target_notes: list[str] = Field(default_factory=list)
     trace_priority: TracePriority = Field(default_factory=TracePriority)

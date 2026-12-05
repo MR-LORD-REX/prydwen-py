@@ -15,6 +15,7 @@ from prydwen.parsing.document import Document, attr, text
 
 from ..identity import NanokaIndex, clean_text
 from ..models.common import CharacterIdentity
+from .references import observed_asset
 
 
 def ensure_unique(values: list[str], label: str) -> None:
@@ -71,9 +72,11 @@ def character_identity(record: dict[str, Any], nanoka: NanokaIndex, document: Do
         source_id=str(record["id"]) if record.get("id") else None,
         source_unit_id=str(record["unitId"]) if record.get("unitId") else None,
         aliases=list(dict.fromkeys(aliases)),
-        icon=nanoka.character_icon(official) if official is not None else None,
+        icon=observed_asset(record.get("smallImage"), document.url)
+        or (nanoka.character_icon(official) if official is not None else None),
         round_icon=nanoka.character_round_icon(official) if official is not None else None,
-        drawcard=nanoka.character_drawcard(official) if official is not None else None,
+        drawcard=observed_asset(record.get("cardImage"), document.url)
+        or (nanoka.character_drawcard(official) if official is not None else None),
         element_icon=nanoka.element_asset(record.get("element")),
         path_icon=nanoka.path_asset(record.get("path")),
     )

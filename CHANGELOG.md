@@ -2,6 +2,9 @@
 
 ## 0.1.0 - Unreleased
 
+- Expand Star Rail character guides to schema version 2 with complete profile and conditional skill models, observed analytics for all four endgame modes, nested source content, editorial slot alternatives and Prydwen CDN icons.
+- Make Star Rail `detailed=False` remove narrative sections and descriptions while preserving analytics, skill parameters, equipment/stat conditions and saved maintainer reviews; cache the full model before projection.
+- Add offline character-guide captures and regression coverage for all 94 published HSR forms inspected with global Python Playwright on December 5, 2026.
 - Add `Prydwen.StarRail()` with HSR Cards build extraction, separate character forms and official live Nanoka IDs.
 - Add Light Cone detail stats/effects, separate relic/planar details, explicit recommended-character relationships, MOC/PF/AS tier methods, banners, and codes.
 - Add versioned raw Nanoka caching, per-game cache clearing, and captured HSR regression tests for current and legacy page layouts.

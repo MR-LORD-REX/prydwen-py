@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field, HttpUrl, computed_field
 
@@ -24,16 +25,18 @@ class StarRailDataset(Dataset):
 
 
 class AssetRef(Model):
-    """A reusable Nanoka asset reference, not a Prydwen CDN URL.
+    """A reusable observed asset or optional Nanoka fallback, identified by its provider.
 
-    ``ref`` is the stable SDK key (``character:1415``, ``lightcone:23037``,
+    For Nanoka, ``ref`` is the stable SDK key (``character:1415``, ``lightcone:23037``,
     ``relic:122``, ``element:ice``, ``path:erudition``, ``skill:1401:Normal``,
     ``stat:CriticalChance``). ``relative_path`` is the path below Nanoka's
     ``assets/hsr/`` root and is what cards use to load the cached local file.
-    The source URL is retained only for review.
+    Prydwen references use the observed CDN host/path as their key and keep
+    that exact URL in ``source_url``. Filenames are never guessed or rewritten.
     """
 
     ref: str
+    provider: Literal["nanoka", "prydwen"] = "nanoka"
     relative_path: str
     local_name: str
     source_url: HttpUrl | None = None

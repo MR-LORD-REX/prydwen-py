@@ -8,8 +8,9 @@ from urllib.parse import urlsplit
 
 from bs4 import Tag
 
+from prydwen.core.models import Diagnostic
 from prydwen.parsing.document import Document, attr, text
-from prydwen.parsing.embedded import collection, mapping
+from prydwen.parsing.embedded import mapping
 
 from ..identity import NanokaIndex, parse_score, parse_superimposition
 from ..models.builds import (
@@ -31,8 +32,14 @@ from ..models.builds import (
     WeightClass,
 )
 from ..models.common import CharacterStats
+from ..models.sections import PriorityEntry, SourcePriority, TeamMeasurement
+from .analytics import MODES, parse_analytics
 from .build_skills import _trace_steps
 from .common import highlights
+from .content import content, page_sections
+from .editorial import parse_editorial_teams
+from .profile import parse_profile
+from .references import References, observation, source_icon
 
 
 def _ranking_rows(
@@ -76,7 +83,11 @@ def _ranking_rows(
                             if weight == WeightClass.SPECIALIST or row_index == 0
                             else WeightClass.ALTERNATIVE,
                             reason=reason,
-                            asset=nanoka.light_cone_asset(record) if record else None,
+                            asset=source_icon(
+                                item.select_one("img"),
+                                document,
+                                nanoka.light_cone_asset(record) if record else None,
+                            ),
                         )
                     )
                 else:
@@ -97,7 +108,11 @@ def _ranking_rows(
                             weight=weight,
                             combination_id=f"{len(groups)}:{row_index}" if len(items) > 1 else None,
                             flex=slot == "cavern" and pieces == 2,
-                            asset=nanoka.relic_asset(record) if record else None,
+                            asset=source_icon(
+                                item.select_one("img"),
+                                document,
+                                nanoka.relic_asset(record) if record else None,
+                            ),
                         )
                     )
         if recommendations:
@@ -121,6 +136,8 @@ def _stats(document: Document, nanoka: NanokaIndex) -> dict[str, Any]:
                 operators=parts[1::2],
                 raw_text=text(row),
                 icons=[nanoka.stat_asset(value) for value in values],
+                slot_icon=source_icon(row.select_one(".hsr-stat-tile img"), document),
+                note=text(row.select_one(".hsr-main-stat-comment, .hsr-main-stat-note")) or None,
             )
         )
     substats = document.soup.select_one("#build .substats-panel .hsr-priority-strip")
@@ -140,7 +157,14 @@ def _stats(document: Document, nanoka: NanokaIndex) -> dict[str, Any]:
             text(node) for node in row.select(".hsr-endgame-comment, .hsr-endgame-note") if text(node)
         ]
         if stat and target:
-            targets.append(StatTarget(stat=stat, target=target, notes=notes, icon=nanoka.stat_asset(stat)))
+            targets.append(
+                StatTarget(
+                    stat=stat,
+                    target=target,
+                    notes=notes,
+                    icon=source_icon(row.select_one(".hsr-stat-tile img"), document, nanoka.stat_asset(stat)),
+                )
+            )
     stat_values: dict[str, int] = {}
     labels = {"HP": "hp", "ATK": "atk", "DEF": "defence", "Speed": "speed", "SPD": "speed"}
     for row in document.soup.select(
@@ -153,7 +177,23 @@ def _stats(document: Document, nanoka: NanokaIndex) -> dict[str, Any]:
     return {
         "main_stats": choices,
         "substats_raw": substats_raw,
-        "substats": [part.strip() for part in re.split(r"\s*>(?!=)\s*", substats_raw or "") if part.strip()],
+        "substats": [
+            part.strip()
+            for part in re.split(r"\s*(?:>=|<=|[>=/]|\u2265|\u2264)\s*", substats_raw or "")
+            if part.strip()
+        ],
+        "substat_priority": SourcePriority(
+            steps=[
+                PriorityEntry(
+                    label=text(tile.select_one("span")), icon=source_icon(tile.select_one("img"), document)
+                )
+                for tile in document.soup.select("#build .substats-panel .hsr-priority-tile")
+            ],
+            operators=[
+                text(node) for node in document.soup.select("#build .substats-panel .hsr-priority-operator")
+            ],
+            notes=[text(node) for node in document.soup.select("#build .substats-panel .hsr-priority-note")],
+        ),
         "stat_targets": targets,
         "trace_priority": trace,
         "stats": CharacterStats(**stat_values),
@@ -170,7 +210,12 @@ def _kit(document: Document, nanoka: NanokaIndex, identifier: int | None) -> dic
             kind=label,
             name=text(node.select_one("h3")),
             description=text(node.select_one(".kit-description")) or None,
-            icon=nanoka.skill_asset(identifier, label) if kind == "Skill" else None,
+            icon=source_icon(
+                node.select_one(".hsr-kit-icon"),
+                document,
+                nanoka.skill_asset(identifier, label) if kind == "Skill" else None,
+            ),
+            trace_level=text(node.select_one(".mini-label")) or None,
         )
 
     skills = [skill(node, "Skill") for node in document.soup.select(".hsr-skills-section article")]
@@ -180,11 +225,74 @@ def _kit(document: Document, nanoka: NanokaIndex, identifier: int | None) -> dic
         TraceBonus(
             stat=text(node.select_one("h3")),
             value=text(node.select_one(".hsr-minor-trace-value")),
-            icon=nanoka.stat_asset(text(node.select_one("h3"))),
+            icon=source_icon(
+                node.select_one("img"), document, nanoka.stat_asset(text(node.select_one("h3")))
+            ),
         )
         for node in document.soup.select("#hsr-minor-traces article")
     ]
     return {"skills": skills, "major_traces": traces, "eidolons": eidolons, "trace_bonuses": bonuses}
+
+
+def _rendered_teams(document: Document, references: References) -> list[TeamMode]:
+    """Keep only the visible mode when its hidden datasets are not available."""
+    root = document.soup.select_one(".hsr-common-teams")
+    if root is None:
+        return []
+    selected = text(root.select_one(".mode-tile.selected"))
+    mode = next(((key, label) for key, label in MODES if label == selected), None)
+    if mode is None:
+        return []
+    document.diagnostics.append(
+        Diagnostic(
+            code="team_modes_unavailable",
+            message="Only the rendered team mode is available; hidden modes were not inferred",
+            field_path="teams",
+        )
+    )
+    variants = []
+    for table in root.select(".team-rankings table"):
+        headings = [text(node.select_one(".eidolon-full") or node) for node in table.select("thead th")]
+        for row in table.select("tbody > tr"):
+            metrics = [text(node) for node in row.select("td.metric")]
+            if len(metrics) != 3 or len(headings) != 5:
+                continue
+            members = []
+            for anchor in row.select(".lineup a[href]"):
+                slug = urlsplit(attr(anchor, "href") or "").path.rstrip("/").rsplit("/", 1)[-1]
+                member = references.character(slug, attr(anchor.select_one("img"), "alt"))
+                members.append(
+                    member.model_copy(
+                        update={"icon": source_icon(anchor.select_one("img"), document, member.icon)}
+                    )
+                )
+            rank = text(row.select_one(".rank"))
+            variants.append(
+                TeamVariant(
+                    characters=[member.name for member in members],
+                    character_slugs=[member.slug or "" for member in members],
+                    character_assets=[member.icon for member in members],
+                    members=members,
+                    rank=int(rank) if rank.isdecimal() else None,
+                    application_rate=metrics[0],
+                    performance=dict(zip(headings[3:], metrics[1:], strict=True)),
+                    measurements=[
+                        TeamMeasurement(
+                            label=label,
+                            value=observation(value, "cycles" if "cycles" in label.casefold() else "score"),
+                        )
+                        for label, value in zip(headings[3:], metrics[1:], strict=True)
+                    ],
+                )
+            )
+    return [
+        TeamMode(
+            mode="anomaly" if mode[0] == "aa" else mode[0],
+            label=mode[1],
+            variants=variants,
+            source_path="dom.hsr-common-teams",
+        )
+    ]
 
 
 def _teams(document: Document, nanoka: NanokaIndex) -> list[TeamMode]:
@@ -199,22 +307,22 @@ def _teams(document: Document, nanoka: NanokaIndex) -> list[TeamMode]:
         ),
     )
     if payload is None:
-        return []
+        return _rendered_teams(document, References(document, nanoka))
     document.used_embedded = True
-    characters = collection(document.records, "characters", {"slug", "name"}) or []
-    source_names = {character["slug"]: character["name"] for character in characters}
+    references = References(document, nanoka)
+    portraits = payload.get("portraits") or {}
     teams = []
     for mode in payload["modes"]:
         variants = []
         for row in mode.get("rows", []):
             slugs = row.get("members") or []
-            names, assets = [], []
+            names, assets, members = [], [], []
             for slug in slugs:
-                record = nanoka._slug_character(slug)
-                identifier = int(record["id"]) if record else None
-                name = str(record.get("en")) if record and record.get("en") != "{NICKNAME}" else slug
-                names.append(source_names.get(slug, name))
-                assets.append(nanoka.character_icon(identifier) if identifier is not None else None)
+                portrait = portraits.get(slug) or {}
+                member = references.character(slug, portrait.get("name"), portrait.get("image"))
+                members.append(member)
+                names.append(member.name)
+                assets.append(member.icon)
             variants.append(
                 TeamVariant(
                     characters=names,
@@ -226,6 +334,19 @@ def _teams(document: Document, nanoka: NanokaIndex) -> list[TeamMode]:
                         mode["metricLabel"]: str(row.get("metric", "-")),
                         mode["metricLabelE1"]: str(row.get("metricE1", "-")),
                     },
+                    members=members,
+                    measurements=[
+                        TeamMeasurement(
+                            label=label,
+                            value=observation(
+                                str(row.get(key, "-")), "cycles" if "cycles" in label.casefold() else "score"
+                            ),
+                        )
+                        for key, label in (
+                            ("metric", mode["metricLabel"]),
+                            ("metricE1", mode["metricLabelE1"]),
+                        )
+                    ],
                 )
             )
         teams.append(
@@ -244,23 +365,43 @@ def current_build(document: Document, nanoka: NanokaIndex, identifier: int | Non
     cones, groups = _ranking_rows(document, nanoka)
     stats = _stats(document, nanoka)
     trace = stats["trace_priority"]
+    steps = _trace_steps(trace, identifier, nanoka)
+    tiles = document.soup.select("#build .skills-panel .hsr-priority-tile")
     stats["trace_priority"] = trace.model_copy(
-        update={"skill_steps": _trace_steps(trace, identifier, nanoka)}
+        update={
+            "skill_steps": [
+                step.model_copy(
+                    update={"asset": source_icon(tiles[index].select_one("img"), document, step.asset)}
+                )
+                if index < len(tiles)
+                else step
+                for index, step in enumerate(steps)
+            ]
+        }
     )
+    references = References(document, nanoka)
     synergies = []
     for card in document.soup.select(".hsr-synergy-card"):
-        names, assets = [], []
+        names, assets, members = [], [], []
         for anchor in card.select(".hsr-synergy-heading"):
             slug = urlsplit(attr(anchor, "href") or "").path.rstrip("/").rsplit("/", 1)[-1]
-            member_id = nanoka.character_id(slug=slug)
-            names.append(text(anchor.select_one(".hsr-synergy-name")))
-            assets.append(nanoka.character_icon(member_id) if member_id is not None else None)
+            member = references.character(slug, text(anchor.select_one(".hsr-synergy-name")))
+            member = member.model_copy(
+                update={
+                    "icon": source_icon(anchor.select_one(".hsr-synergy-portrait img"), document, member.icon)
+                }
+            )
+            members.append(member)
+            names.append(member.name)
+            assets.append(member.icon)
         synergies.append(
             Synergy(
                 characters=names,
                 character_assets=assets,
                 note=text(card.select_one(".hsr-synergy-description")),
                 role=text(card.select_one(".hsr-synergy-role")) or None,
+                members=members,
+                content=content(card.select_one(".hsr-synergy-description"), document),
             )
         )
     sections = []
@@ -277,6 +418,7 @@ def current_build(document: Document, nanoka: NanokaIndex, identifier: int | Non
                 or [text(body)],
                 highlights=highlights(body),
                 rows=[[text(cell) for cell in row.select("th, td")] for row in body.select("tr")],
+                content=content(body, document),
             )
         )
     ratings = [
@@ -284,6 +426,9 @@ def current_build(document: Document, nanoka: NanokaIndex, identifier: int | Non
             role=text(role.select_one(".hsr-role-chip")),
             mode=text(box.select_one("p")),
             tier=text(box.select_one(".rating-box")),
+            condition=text(group.select_one(":scope > .mini-label"))
+            if (group := box.find_parent(class_="hsr-rating-group")) is not None
+            else None,
         )
         for role in document.soup.select("#review .hsr-rating-role")
         for box in role.select(".rating-box-container")
@@ -300,13 +445,25 @@ def current_build(document: Document, nanoka: NanokaIndex, identifier: int | Non
         for node in document.soup.select("#build .hsr-priority-note, #build .hsr-build-note")
         if text(node)
     ]
+    editorial = parse_editorial_teams(document, references)
+    analytics = parse_analytics(document, nanoka)
+    teams = _teams(document, nanoka)
+    phases: dict[str, str | None] = {mode.mode: mode.phase for mode in analytics.modes}
+    teams = [
+        mode.model_copy(update={"phase": phases.get("aa" if mode.mode == "anomaly" else mode.mode)})
+        for mode in teams
+    ]
     return {
         **stats,
         **_kit(document, nanoka, identifier),
         "light_cones": cones,
         "relic_sets": groups,
         "synergies": synergies,
-        "teams": _teams(document, nanoka),
+        "teams": teams,
+        "editorial_teams": editorial,
+        "profile": parse_profile(document, nanoka, stats["stats"]),
+        "analytics": analytics,
+        "page_sections": page_sections(document),
         "review_sections": sections,
         "review_ratings": ratings,
         "review_notes": [

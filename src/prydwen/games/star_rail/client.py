@@ -238,12 +238,14 @@ class StarRailClient(GameClient):
 
         Args:
             identifier: Source form slug, unambiguous name, or official ID.
-            detailed: Keep full prose; False shortens prose while retaining every structured record.
+            detailed: Keep full prose; False removes narrative sections and kit descriptions while
+                retaining every structured record, equipment condition, and qualified stat note.
             force_new: Refresh this guide and its live identity enrichment.
             review_done: Persist review metadata before returning this guide.
             review: Optional review fields overriding reviewed/maintainer/current UTC time/None defaults.
         Returns:
-            CharacterBuild with equipment, stats, skills, traces, investment, synergies, and teams.
+            CharacterBuild with all source tabs, a complete profile, observed analytics, equipment,
+            stats, investment, editorial synergies, and mode-specific teams.
         Raises:
             ValueError: If the identifier is invalid/ambiguous or review is invalid/provided without review_done.
             TypeError: If a flag is not a bool or review is not a mapping or ReviewInfo.
