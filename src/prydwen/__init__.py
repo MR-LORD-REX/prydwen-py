@@ -4,8 +4,8 @@ import logging
 
 from .client import Prydwen
 from .exceptions import PrydwenError
+from .version import __version__
 
-__version__ = "0.1.0"
 __all__ = ["Prydwen", "PrydwenError", "__version__"]
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())

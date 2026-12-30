@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prydwen-py"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Async Prydwen guide data with typed models and persistent caching."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,6 +30,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.9", "mypy>=1.14", "types-beautifulsoup4", "types-requests", "build>=1.2"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.6,<10"]
+
+[tool.setuptools.dynamic]
+version = {attr = "prydwen.version.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

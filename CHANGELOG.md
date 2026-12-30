@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 1.0.0 - 2026-12-30
 
+- Use `prydwen.version.__version__` as the single source for build and runtime versions.
+- Add tagged PyPI releases through GitHub Actions OIDC Trusted Publishing.
+- Repair missing maintainer documentation links so strict MkDocs builds succeed.
 - Expand Star Rail character guides to schema version 2 with complete profile and conditional skill models, observed analytics for all four endgame modes, nested source content, editorial slot alternatives and Prydwen CDN icons.
 - Make Star Rail `detailed=False` remove narrative sections and descriptions while preserving analytics, skill parameters, equipment/stat conditions and saved maintainer reviews; cache the full model before projection.
 - Add offline character-guide captures and regression coverage for all 94 published HSR forms inspected with global Python Playwright on December 5, 2026.
