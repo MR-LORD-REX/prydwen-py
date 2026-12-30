@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 - 2026-12-30
+
+- Document public model fields, computed outputs, properties, units, availability, and serialization behavior for both games.
+- Generate API reference from source signatures and docstrings, with complete shared and game-specific model contracts.
+- Add separate Endfield and Star Rail quickstarts, task guides, shared concepts, and contributor documentation.
+- Refresh the documentation theme, navigation, search, and mobile layouts while retaining existing page URLs.
+- Validate API coverage and offline documentation examples in CI, rebuild for source changes, and constrain the tested documentation toolchain.
+
 ## 1.0.0 - 2026-12-30
 
 - Use `prydwen.version.__version__` as the single source for build and runtime versions.
