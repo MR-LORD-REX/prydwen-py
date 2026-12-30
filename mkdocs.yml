@@ -1,49 +1,164 @@
 site_name: prydwen-py
-site_description: Async Prydwen guide data, typed models, and local caching.
+site_description: Typed, async Prydwen guide data for Arknights Endfield and Honkai Star Rail.
+# CI reads the actual URL from the repository's GitHub Pages configuration.
+# Set DOCS_SITE_URL for a custom host or an independent documentation build.
+site_url: !ENV [DOCS_SITE_URL, '']
+repo_url: https://github.com/MR-LORD-REX/prydwen-py
+repo_name: MR-LORD-REX/prydwen-py
+edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
+watch:
+  - src/prydwen
+  - scripts
+copyright: Independent Python client · Guide content by Prydwen Institute
+
 theme:
   name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  icon:
+    repo: fontawesome/brands/github
   palette:
-    - scheme: slate
-      primary: blue grey
-      accent: cyan
-      toggle:
-        icon: material/brightness-7
-        name: Switch to light mode
     - scheme: default
-      primary: blue grey
-      accent: cyan
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: material/weather-night
         name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.tracking
     - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - search.share
     - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_root_heading: true
+            show_root_full_path: false
+            show_signature_annotations: true
+            separate_signature: true
+            signature_crossrefs: true
+            members_order: source
+            show_source: false
+            show_bases: false
+            show_inheritance_diagram: false
+
+hooks:
+  - scripts/docs_reference.py
+
 markdown_extensions:
   - admonition
-  - pymdownx.highlight
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
+      toc_depth: 3
+
+validation:
+  nav:
+    omitted_files: info
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
 nav:
-  - Overview: index.md
-  - Getting started:
+  - Home: index.md
+  - Get started:
       - Installation: getting-started/installation.md
-      - Quickstart: getting-started/quickstart.md
-  - Guides:
-      - Character builds: guides/character-builds.md
-      - Caching and refresh: guides/caching.md
-      - Assets and stats: guides/assets-and-stats.md
-      - Banners and codes: guides/banners-and-codes.md
-      - Errors and retries: guides/errors-and-retries.md
-  - Reference:
-      - Prydwen client: reference/client.md
-      - Endfield methods: reference/endfield.md
-      - Star Rail methods: reference/star-rail.md
-      - Output models: reference/output-models.md
-  - Maintainers:
-      - Architecture and games: maintainers/architecture.md
+      - Choose a client: getting-started/choosing-a-client.md
+      - Endfield quickstart: getting-started/endfield-quickstart.md
+      - Star Rail quickstart: getting-started/star-rail-quickstart.md
+  - Game guides:
+      - Arknights Endfield:
+          - games/endfield/index.md
+          - Identities and discovery: games/endfield/guides/identities.md
+          - Character builds: games/endfield/guides/character-builds.md
+          - Equipment and stats: games/endfield/guides/equipment-and-stats.md
+          - Tiers and teams: games/endfield/guides/tiers-and-teams.md
+          - Banners and codes: games/endfield/guides/banners-and-codes.md
+      - Honkai Star Rail:
+          - games/star-rail/index.md
+          - Identities and forms: games/star-rail/guides/identities-and-forms.md
+          - Character builds: games/star-rail/guides/character-builds.md
+          - Light Cones and relics: games/star-rail/guides/light-cones-and-relics.md
+          - Profiles and skills: games/star-rail/guides/profiles-and-skills.md
+          - Analytics and teams: games/star-rail/guides/analytics-and-teams.md
+          - Review metadata: games/star-rail/guides/review-metadata.md
+          - Banners and codes: games/star-rail/guides/banners-and-codes.md
+  - Concepts:
+      - Clients and lifecycle: concepts/clients-and-lifecycle.md
+      - Caching and refresh: concepts/caching-and-refresh.md
+      - Provenance and diagnostics: concepts/provenance-and-diagnostics.md
+      - Models and serialization: concepts/models-and-serialization.md
+      - Errors and recovery: concepts/errors-and-recovery.md
+  - API reference:
+      - reference/index.md
+      - Facade and cache utilities: reference/facade.md
+      - Exceptions: reference/exceptions.md
+      - Shared models: reference/shared-models.md
+      - Endfield:
+          - Client: reference/endfield/client.md
+          - Characters: reference/endfield/models/identities-and-characters.md
+          - Builds and recommendations: reference/endfield/models/builds.md
+          - Equipment and stats: reference/endfield/models/equipment-and-stats.md
+          - Banners and codes: reference/endfield/models/banners-and-codes.md
+          - Tiers and teams: reference/endfield/models/tiers-and-teams.md
+      - Star Rail:
+          - Client: reference/star-rail/client.md
+          - Identities and assets: reference/star-rail/models/identities-and-assets.md
+          - Catalogs and equipment: reference/star-rail/models/catalogs-and-equipment.md
+          - Builds and recommendations: reference/star-rail/models/builds-and-recommendations.md
+          - Profiles and skills: reference/star-rail/models/profiles-and-skills.md
+          - Analytics and teams: reference/star-rail/models/analytics-and-teams.md
+          - Source content: reference/star-rail/models/content.md
+          - Banners and codes: reference/star-rail/models/banners-and-codes.md
+          - Tiers: reference/star-rail/models/tiers.md
+  - Contributing:
+      - Architecture: maintainers/architecture.md
+      - Adding a game: maintainers/adding-a-game.md
+      - Documentation: maintainers/documentation.md
       - Testing: maintainers/testing.md
-      - Publishing and Pages: maintainers/publishing.md
+      - Releases and Pages: maintainers/publishing.md

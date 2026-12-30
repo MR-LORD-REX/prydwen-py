@@ -1,6 +1,8 @@
 # Banners and codes
 
-All three banner operations use the same cached page. `banner_type` is `"character"`, `"weapon"`, or `"both"` (default).
+Timing and source grouping are documented separately for [Endfield](../games/endfield/guides/banners-and-codes.md) and [Star Rail](../games/star-rail/guides/banners-and-codes.md). The examples below use Endfield, whose banner types include `"weapon"`; Star Rail uses `"light_cone"` instead. Run these fragments inside an async function with `Prydwen` imported from `prydwen`.
+
+All three Endfield banner operations use the same cached page. Its `banner_type` is `"character"`, `"weapon"`, or `"both"` (default).
 
 ```python
 async with Prydwen.Endfield() as endfield:

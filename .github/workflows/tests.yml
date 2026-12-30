@@ -26,10 +26,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install -e ".[dev,docs]"
+      - run: python -m pip install -e ".[dev,docs]" -c constraints/docs.txt
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m mypy
+      - run: python scripts/check_docs_coverage.py
+      - run: python scripts/check_docs_examples.py
       - run: python -m mkdocs build --strict
       - run: python -m build
       - uses: actions/upload-artifact@v7

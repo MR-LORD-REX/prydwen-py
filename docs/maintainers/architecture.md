@@ -1,4 +1,6 @@
-# Architecture and adding games
+# Architecture
+
+The facade exposes independent game clients. Each game owns its domain models and pure parsers; the shared layer owns lifecycle, transport, provenance, and persistent storage.
 
 ```text
 Prydwen facade
@@ -9,7 +11,20 @@ Prydwen facade
     games/<game>/models/*
 ```
 
-Game clients choose a resource, model, and pure parser. The shared loader manages context lifecycle, coalescing, cache validation, fetches, parsing workers, and atomic persistence. Parsers perform no I/O. Models do not fetch relationships or images.
+Game clients choose a resource, model, and pure parser. The shared loader manages context lifecycle, coalescing, cache validation, fetches, parsing workers, and atomic persistence. Parsers perform no I/O. Models do not fetch relationships or images. Public lifecycle and transport ownership are described in [clients and lifecycle](../concepts/clients-and-lifecycle.md).
+
+## Layer boundaries
+
+| Layer | Responsibility |
+| --- | --- |
+| `client.py` | Constructor aliases and cache clearing across registered games. |
+| `core/client.py` | Active-context enforcement and resource load pipeline. |
+| `core/cache.py` | Validated JSON envelopes, contained paths, atomic writes, and invalidation. |
+| `core/transport.py` | Bounded requests, pacing, retries, and resource cleanup. |
+| `parsing/` | Shared document, literal embedded-data, asset, and text utilities. |
+| `games/<game>/client.py` | Public operations, lookup validation, and resource dependencies. |
+| `games/<game>/parsers/` | Pure source-to-model conversion. |
+| `games/<game>/models/` | Typed domain contracts and documented availability rules. |
 
 The site uses streaming SSR, including primary DOM content inside hidden containers. Select known section roots without discarding hidden content. The embedded adapter decodes a bounded subset of literal Next.js JSON text frames, consuming length-prefixed opaque text by UTF-8 byte length before continuing. It never evaluates JavaScript or treats unstable Flight IDs/array positions as selectors. Missing optional embedded enrichment falls back to DOM with diagnostics; missing required identities raises an error.
 
@@ -29,7 +44,7 @@ Full guides are always cached. Concise projection runs after loading, including 
 
 ## Star Rail enrichment
 
-Star Rail uses the same loader and cache. Its `prepare` callback performs asynchronous live Nanoka and recommendation enrichment only after a cache miss, then binds the resulting data to a pure parser. `games/star_rail/nanoka.py` owns the replaceable raw adapter. It caches the explicit `hsr.live` manifest version and three ID-keyed catalogs, preserving independent provider provenance. JSON transports retain the shared network limits and challenge handling.
+Star Rail uses the same loader and cache. Its `prepare` callbacks perform asynchronous live Nanoka or recommendation enrichment after a cache miss or forced refresh, then bind the resulting data to a pure parser. `games/star_rail/nanoka.py` owns the replaceable raw adapter. It caches the explicit `hsr.live` manifest version and three ID-keyed catalogs, preserving independent provider provenance. JSON transports retain the shared network limits and challenge handling.
 
 The HSR build parser retains legacy section extractors in `build_common`, `build_gear`, `build_skills`, and `build_teams`. `build_current` assembles the current layout. `profile` models every skill level and conditional ally group; `analytics` separates mode-specific partners from combined equipment statistics; `editorial` retains team-slot alternatives; `content` preserves every source tab as an inert recursive content tree. `references` prefers observed Prydwen image URLs and keeps Nanoka joins independent. `models/sections.py` defines those contracts, and `CharacterBuild.schema_version=2` invalidates incompatible old guide caches through ordinary model validation. `build_text` removes narrative sections and kit descriptions only after the detailed result has been cached; structured conditions are never summarized.
 
@@ -37,12 +52,12 @@ Each Trailblazer path remains a separate source entry; gender aliases resolve wi
 
 ## Add another game
 
-1. Create `src/prydwen/games/<game>/` with endpoints, client, models, and parsers.
-2. Supply the known resource set and game key to the shared base client.
-3. Add pure parsers and fixture-based tests for that game's HTML shape.
-4. Import and alias its client on the root `Prydwen` facade.
-5. Register its known resource keys with root cache clearing and document the new API.
+Follow the [adding a game checklist](adding-a-game.md), covering client registration, source fixtures, canonical API references, and documentation examples.
 
 Keep source keys, display names, official game IDs, and local fallback identifiers distinct. New games can use different domain models while sharing only transport/cache/provenance primitives. Do not add game-specific selectors to the shared loader.
 
 Runtime models use lists for the user's collection contract and collection metadata directly on each dataset. There is no separate envelope object in the public return API.
+
+## Documentation follows source contracts
+
+The reference uses source annotations and Google-style docstrings through mkdocstrings. A documentation hook adds Pydantic-specific field metadata without making source requests. See [maintaining documentation](documentation.md) for page ownership, coverage, and offline example checks.

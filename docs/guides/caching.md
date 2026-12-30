@@ -1,5 +1,8 @@
 # Caching and refresh
 
+!!! info "Shared behavior and game-specific refresh"
+    The current guide is [Caching and refresh](../concepts/caching-and-refresh.md). It covers both games, their registered resource groups, and the different refresh scopes. The Endfield walkthrough below remains available for existing links.
+
 The default root is captured when you construct a client: **`Path.cwd() / ".prywen_cache"`**. Its exact spelling is intentional. Endfield stores one JSON file per section or character guide under `arknights-endfield/` plus derived discovery metadata.
 
 ```text
@@ -25,11 +28,11 @@ Cache writes use a temporary file in the same directory followed by atomic repla
 
 The cache stores no cookies, HTTP sessions, challenge pages, or Python pickles. Metadata records discovered identities and actual character paths; it can be rebuilt from valid catalogs without network access.
 
-`character_build()` always caches the full guide, including when its first call uses `detailed=False`. Concise output is a prose-only projection at read time. Switching modes makes no further page request. The character index is also read for URL discovery; `force_new=True` refreshes the selected guide, while `characters(force_new=True)` explicitly refreshes discovery.
+Endfield `character_build()` always caches the full guide, including when its first call uses `detailed=False`. Its concise output is a prose-only projection at read time. Switching modes can reuse the guide without another page request. The character index is also read for URL discovery; `force_new=True` refreshes the selected guide, while `characters(force_new=True)` explicitly refreshes discovery. [Star Rail concise output](../games/star-rail/guides/character-builds.md) has different projection rules.
 
 ## Override or clear
 
-Star Rail uses the separate `star-rail/` game directory. Its indexes, three-mode tier dataset, guide and gear details, recommendation JSON, and versioned live Nanoka catalogs have independent resource keys. Full detail caches include explicit relationships, so valid detail reads do not make background API requests. See [Star Rail cache and refresh](../reference/star-rail.md#cache-and-refresh) for the complete resource list and refresh dependencies.
+Star Rail uses the separate `star-rail/` game directory. Its indexes, three-mode tier dataset, guide and gear details, recommendation JSON, and versioned live Nanoka catalogs have independent resource keys. Full detail caches include explicit relationships. See [resource keys](../concepts/caching-and-refresh.md#resource-keys) and [refresh scope](../concepts/caching-and-refresh.md#refresh-scope) for both games.
 
 ```python
 from pathlib import Path
@@ -46,6 +49,6 @@ await Prydwen.clear_cache("arknights-endfield", cache_dir=cache_root)
 await Prydwen.clear_cache(cache_dir=cache_root)
 ```
 
-Pass the same root override when clearing. Resource keys are `characters`, `weapons`, `gear`, `banners`, `codes`, `tier_list`, `team_tier_list`, and `character_builds`. Gear and gear sets share `gear`. `character_builds` clears all character guides while retaining the index. Clearing invalidates in-process writers that started before the clear, including writers inside the selected resource group. Another process can later repopulate a cleared resource.
+This fragment runs inside an async function. Pass the same root override when clearing. Endfield resource keys are `characters`, `weapons`, `gear`, `banners`, `codes`, `tier_list`, `team_tier_list`, and `character_builds`. Gear and gear sets share `gear`. `character_builds` clears all character guides while retaining the index. Clearing invalidates in-process writers that started before the clear, including writers inside the selected resource group. Another process can later repopulate a cleared resource.
 
 Cache targets must stay inside the configured root; linked paths are rejected. If the working directory changes, an existing client keeps the root it captured. A separate `clear_cache()` call captures its own default CWD, so pass the original root explicitly when needed.

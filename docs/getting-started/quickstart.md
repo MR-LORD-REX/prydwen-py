@@ -1,47 +1,29 @@
 # Quickstart
 
-Keep the game client inside an asynchronous context so owned HTTP sessions and workers close correctly.
+Choose your game's walkthrough. Each example includes imports, async setup, a first request, and a lookup using a discovered identifier.
 
-```python
-import asyncio
+<div class="grid cards" markdown>
 
-from prydwen import Prydwen
+-   **Arknights: Endfield**
 
+    Discover operators, read build recommendations, and inspect cache delivery.
 
-async def main():
-    async with Prydwen.Endfield() as endfield:
-        characters = await endfield.characters()
-        print(characters.total_count)
+    [Start with Endfield :material-arrow-right:](endfield-quickstart.md)
 
-        for entry in await endfield.list_characters():
-            print(entry.name, entry.identifier)
+-   **Honkai: Star Rail**
 
-        pieces = await endfield.list_gears()
-        piece = await endfield.gear(pieces[0].identifier)
-        print(piece.name, piece.defense)
+    Discover character forms, resolve official IDs, and read a complete guide.
 
-        sets = await endfield.list_gear_sets()
-        selected = await endfield.gear_set(sets[0].identifier)
-        print(selected.name, selected.total_count)
+    [Start with Star Rail :material-arrow-right:](star-rail-quickstart.md)
 
-        tiers = await endfield.team_tier_list()
-        for tier in tiers.tiers:
-            for team in tier.teams:
-                print(tier.tier, team.name)
-                for slot in team.slots:
-                    print(slot.position, [candidate.name for candidate in slot.candidates])
+</div>
 
+Keep each game client inside `async with`. A new client can reuse a previous client's persistent cache, but an exited client context cannot be reopened.
 
-asyncio.run(main())
-```
+## Identifiers
 
-Identifiers from list methods are the lookup contract. Display names are unsuitable because different gear pieces can have the same name. Character identifiers are available now for future character-detail operations.
+Endfield detail methods use the exact identifier returned by the relevant discovery method. Star Rail supports source slugs, unambiguous names, and official IDs for its detail lookups. [Choosing a client](choosing-a-client.md) explains the differences.
 
-Every data method accepts `force_new=True` for a fresh request. The first call to each resource already fetches when no valid cache exists; it does not need the flag. List and detail operations for gear share one catalog cache.
+## Refresh a resource
 
-```python
-async with Prydwen.Endfield() as endfield:
-    result = await endfield.characters(force_new=True)
-    print(result.delivery.from_cache)
-    print(result.source.fetched_at)
-```
+Pass `force_new=True` to the method whose resource you want to refresh. The first request already fetches data when no valid cache exists. Related list and detail operations can share a catalog, so refresh scope matters; read [caching and refresh](../concepts/caching-and-refresh.md).

@@ -1,6 +1,9 @@
 # Character builds for renderers
 
-`character_build()` retrieves the Review, Build, and Best Teams content from one character page. It does not fetch each teammate's guide or download images.
+!!! info "Choose your game"
+    Read the focused [Endfield character-build guide](../games/endfield/guides/character-builds.md) or [Star Rail character-build guide](../games/star-rail/guides/character-builds.md). Their output modes and model contracts differ. The renderer notes on this page describe Endfield.
+
+Endfield `character_build()` retrieves the Review, Build, and Best Teams content from one character page. It does not fetch each teammate's guide or download images.
 
 ```python
 from prydwen import Prydwen
@@ -9,7 +12,8 @@ from prydwen import Prydwen
 async def show_build():
     async with Prydwen.Endfield() as endfield:
         identities = await endfield.list_characters()
-        print(identities[0].identifier)
+        for identity in identities:
+            print(identity.identifier)
 
         full = await endfield.character_build("si")
         concise = await endfield.character_build("si", detailed=False)
@@ -22,7 +26,7 @@ async def show_build():
             print(option.performance.solo_percent, option.performance.team_percent)
 
         assert concise.calculations.charts == full.calculations.charts
-        assert concise.teams[0].rotations == full.teams[0].rotations
+        assert [team.rotations for team in concise.teams] == [team.rotations for team in full.teams]
 ```
 
 ## Full and concise output
