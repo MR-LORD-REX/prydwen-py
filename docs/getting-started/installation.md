@@ -1,21 +1,14 @@
 # Installation
 
-Use Python **3.11 or newer**. From a checkout of this repository:
+Use Python **3.11 or newer** and install the package from PyPI:
 
 ```console
-python -m venv .venv
-python -m pip install -e .
+pip install prydwen-py
 ```
 
-Activate the environment before installation if your shell does not already select it. On Windows, activation is `.venv\Scripts\Activate.ps1`; on Linux/macOS use `source .venv/bin/activate`.
+The distribution is named `prydwen-py`; the import is `prydwen`.
 
-The distribution is named `prydwen-py`; the import is `prydwen`. A PyPI release has not been published as part of this implementation.
-
-Runtime dependencies are aiohttp, cloudscraper, Beautiful Soup, lxml, and Pydantic v2. Browser automation is not required. Development and documentation extras are separate:
-
-```console
-python -m pip install -e ".[dev,docs]"
-```
+Runtime dependencies are aiohttp, cloudscraper, Beautiful Soup, lxml, and Pydantic v2. They are installed automatically; browser automation is not required.
 
 Verify the import:
 

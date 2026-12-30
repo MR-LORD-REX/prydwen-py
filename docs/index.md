@@ -23,4 +23,4 @@ The library combines public Prydwen pages with structured metadata embedded in t
 - [Caching](guides/caching.md) for `force_new`, storage location, and clearing.
 - [Banners and codes](guides/banners-and-codes.md) for regional timing and source uncertainty.
 
-Version 0.1.0 includes section catalogs and individual character guides for both games. This independent project does not claim ownership of the source guide content or artwork.
+The library includes section catalogs and individual character guides for both games. This independent project does not claim ownership of the source guide content or artwork.
