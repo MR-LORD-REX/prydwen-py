@@ -21,7 +21,23 @@ The workflow grants Pages write access only to its deployment job and uses the `
 
 ```console
 python -m build
-python -m pip install dist/prydwen_py-0.1.0-py3-none-any.whl
+python -m pip install dist/prydwen_py-1.0.0-py3-none-any.whl
 ```
 
-The CI workflow runs tests on supported Python versions, validates lint/types/docs, and uploads wheel/source artifacts. Version metadata is in `pyproject.toml` and `prydwen.__version__`; keep both aligned. Select a project license and add its metadata before publishing a public distribution. No license or automated PyPI upload has been imposed by this implementation.
+The CI workflow runs tests on supported Python versions, validates lint/types/docs, and uploads wheel/source artifacts. `src/prydwen/version.py` is the single source for the package version. Setuptools reads `prydwen.version.__version__` through the dynamic version configuration in `pyproject.toml`, and `prydwen.__version__` re-exports it.
+
+## Publish to PyPI
+
+The `publish.yml` workflow runs on tag pushes such as `v1.0.0`. It checks that the tag matches the version in `src/prydwen/version.py`, builds the wheel and source distribution, and validates their metadata before publishing.
+
+Publishing uses PyPI Trusted Publishing through GitHub Actions OIDC, with the `pypi` GitHub environment. The PyPI trusted publisher must name repository `MR-LORD-REX/prydwen-py`, workflow `publish.yml`, and environment `pypi`. No PyPI API token is required.
+
+Update `src/prydwen/version.py`, run the checks in the [testing guide](testing.md), and commit the release changes before creating a tag:
+
+```console
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin main
+git push origin v1.0.0
+```
+
+The final command triggers the PyPI upload.
