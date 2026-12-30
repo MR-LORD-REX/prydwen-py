@@ -8,7 +8,22 @@ from .stats import BoostRank, StatBoost
 
 
 class Weapon(Model):
-    """One catalog weapon with displayed ATK, boosts, and passive text."""
+    """A catalog weapon with the displayed ATK and boost context.
+
+    Attributes:
+        identifier: Source slug accepted by lookups, or a marked ``local-`` key
+            derived from the observed name and image in DOM-only parsing.
+        source_id: Numeric Prydwen catalog ID, or None without embedded metadata.
+        name: Displayed weapon name.
+        weapon_type: Weapon category, such as Sword or Greatsword.
+        rarity: Published star rarity.
+        base_attack: Integer Base ATK displayed by the catalog, without a
+            separately inferred weapon level or progression formula.
+        stat_boosts: Non-passive stat boosts in their displayed order.
+        passive: Plain-text Passive Boost description at the displayed rank.
+        passive_rank: Displayed passive boost rank, or None when unavailable.
+        assets: Observed weapon images, normally the catalog icon.
+    """
 
     identifier: str
     source_id: int | None = None
@@ -23,7 +38,12 @@ class Weapon(Model):
 
 
 class AllWeapons(Dataset):
-    """Internal typed weapon catalog shared by list operations."""
+    """Weapon catalog with Dataset provenance and diagnostics.
+
+    Attributes:
+        weapons: Distinct weapon records in source order.
+        total_count: Number of records in ``weapons``.
+    """
 
     weapons: list[Weapon]
 

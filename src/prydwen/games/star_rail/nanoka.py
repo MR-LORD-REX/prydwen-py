@@ -26,13 +26,25 @@ RESOURCES = {"nanoka_manifest", "nanoka_catalogs"}
 
 
 class LiveManifest(Dataset):
-    """The published live version, independently of the manifest's beta/latest value."""
+    """Live game-version selection with provenance inherited from ``Dataset``.
+
+    Attributes:
+        version: Explicit ``hsr.live`` value from Nanoka's manifest in major.minor
+            form. The adapter does not substitute ``latest`` or a beta version.
+    """
 
     version: str
 
 
 class RawCatalog(Dataset):
-    """A validated ID-keyed upstream catalog retained without dropping extra game fields."""
+    """Validated upstream catalog with provenance inherited from ``Dataset``.
+
+    Attributes:
+        records: Official numeric IDs mapped to the original game record
+            dictionaries, retaining extra catalog fields. Parsing requires an
+            English ``en`` name and normalizes each record's ``id`` to its
+            integer mapping key; this does not turn Prydwen IDs into game IDs.
+    """
 
     records: dict[int, dict[str, Any]] = Field(default_factory=dict)
 

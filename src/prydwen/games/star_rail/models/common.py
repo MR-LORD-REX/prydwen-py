@@ -12,14 +12,29 @@ from prydwen.core.models import Dataset, Model, SourceInfo
 
 
 class NanokaSource(Model):
-    """The live catalog version and exact JSON documents used for enrichment."""
+    """The live catalog version and documents used for identity enrichment.
+
+    Attributes:
+        version: Explicit ``hsr.live`` game version from Nanoka's manifest, such
+            as ``4.8``; never inferred from its ``latest`` or beta version.
+        sources: Provenance for the manifest followed by the character, Light
+            Cone, and relic-set JSON catalogs used for the joins.
+    """
 
     version: str
     sources: list[SourceInfo] = Field(default_factory=list)
 
 
 class StarRailDataset(Dataset):
-    """Prydwen data with separate provenance for Nanoka identity enrichment."""
+    """Prydwen data with separate provenance for Nanoka identity enrichment.
+
+    Inherits primary source, diagnostics, and delivery fields from ``Dataset``.
+
+    Attributes:
+        nanoka: Live catalog version and document provenance used for official
+            IDs and fallback assets; ``None`` when enrichment was not attached,
+            for example for a redeem-code response.
+    """
 
     nanoka: NanokaSource | None = None
 
@@ -27,12 +42,19 @@ class StarRailDataset(Dataset):
 class AssetRef(Model):
     """A reusable observed asset or optional Nanoka fallback, identified by its provider.
 
-    For Nanoka, ``ref`` is the stable SDK key (``character:1415``, ``lightcone:23037``,
-    ``relic:122``, ``element:ice``, ``path:erudition``, ``skill:1401:Normal``,
-    ``stat:CriticalChance``). ``relative_path`` is the path below Nanoka's
-    ``assets/hsr/`` root and is what cards use to load the cached local file.
-    Prydwen references use the observed CDN host/path as their key and keep
-    that exact URL in ``source_url``. Filenames are never guessed or rewritten.
+    These are references for downstream renderers; the SDK does not download
+    the images. Paths belong to the named provider and are not interchangeable.
+
+    Attributes:
+        ref: Provider-scoped reference key, such as ``character:1415`` for a
+            Nanoka character or a host/path namespace for an observed Prydwen URL.
+        provider: ``nanoka`` for catalog assets or ``prydwen`` for observed source
+            artwork. Selects how the relative path should be interpreted.
+        relative_path: Path below Nanoka's ``assets/hsr/`` root, or the namespaced
+            host/path for a Prydwen asset; not a local downloaded file.
+        local_name: Filename component provided for downstream local storage.
+        source_url: Absolute source image URL, or ``None`` when unavailable.
+            Prefer this URL to constructing one from a different provider's root.
     """
 
     ref: str
@@ -43,7 +65,13 @@ class AssetRef(Model):
 
 
 class ReviewStatus(StrEnum):
-    """Distinguish draft, reviewed, and previously supported approved builds."""
+    """Maintainer review states, independent of Prydwen's gameplay ratings.
+
+    Attributes:
+        DRAFT: Build has no completed maintainer review recorded.
+        REVIEWED: Maintainer review has been recorded as completed.
+        APPROVED: Retained explicit approval state supported by existing reviews.
+    """
 
     DRAFT = "draft"
     REVIEWED = "reviewed"
@@ -51,7 +79,15 @@ class ReviewStatus(StrEnum):
 
 
 class ReviewInfo(Model):
-    """Record review status, reviewer identity, timestamp, and optional review notes."""
+    """Maintainer review metadata persisted with a full character guide.
+
+    Attributes:
+        status: Recorded review state; ``DRAFT`` unless a review is supplied or
+            the client marks it complete.
+        reviewer: Caller-supplied reviewer name or identifier, when available.
+        reviewed_at: Recorded review timestamp, or ``None`` for an undated review.
+        note: Optional free-text maintainer note, independent of source prose.
+    """
 
     status: ReviewStatus = ReviewStatus.DRAFT
     reviewer: str | None = None
@@ -60,7 +96,44 @@ class ReviewInfo(Model):
 
 
 class CharacterIdentity(Model):
-    """Preserve source character identity, publication metadata, and resolved artwork references."""
+    """A specific character form with source and live official identities.
+
+    Paths or other forms remain distinct records even when display names repeat.
+    Unresolved official IDs are left unknown rather than filled with source IDs.
+
+    Attributes:
+        name: Source display name for this character form.
+        slug: Prydwen page slug accepted by character lookups.
+        title: Character subtitle or epithet when extracted from the guide.
+        rarity: Star rarity from 1 to 5, or ``None`` when unavailable.
+        element: Source combat damage element, such as Lightning; ``Unknown``
+            when the parser lacks element metadata.
+        path: Source combat Path, such as Nihility, describing the character's
+            gameplay specialization; ``Unknown`` when unavailable.
+        version: Source game-version label associated with the character, when
+            present; independent of the package and Nanoka catalog versions.
+        last_updated: Unparsed character update label supplied by the source.
+        description: Source character description, or ``None`` when unavailable.
+        source_url: Canonical Prydwen page URL for this form.
+        nanoka_id: Primary official numeric character ID resolved against the
+            live Nanoka catalog, or ``None`` when no unique match is found.
+        alternate_ids: Additional official IDs for this same source form, such
+            as the other Trailblazer gender; does not combine different Paths.
+        source_id: Prydwen's internal record ID, distinct from the official ID.
+        source_unit_id: Prydwen's internal unit key, when provided; not assumed
+            to be an official game ID.
+        aliases: Lookup aliases recorded for this form, including its slug and
+            available live name. An alias can remain ambiguous across forms.
+        icon: Small character artwork, preferring an observed Prydwen image
+            and otherwise using a resolved Nanoka reference.
+        round_icon: Round Nanoka character icon, when an official ID is known.
+        drawcard: Character card artwork, preferring an observed source image.
+        element_icon: Reference for the damage-element icon, when resolvable.
+        path_icon: Reference for the combat-Path icon, when resolvable.
+        official_id: Computed alias for ``nanoka_id`` included in serialization.
+        identifier: Read-only lookup alias for ``slug``; not a serialized field.
+        page_url: Read-only alias for ``source_url``; not a serialized field.
+    """
 
     name: str
     slug: str
@@ -102,7 +175,16 @@ class CharacterIdentity(Model):
 
 
 class CharacterStats(Model):
-    """Store source base HP, attack, defence, and speed; unavailable values remain None."""
+    """Source base stats, without relic, team, or combat-buff calculations.
+
+    Attributes:
+        hp: Base health points at the level represented by the source record,
+            or ``None`` when not supplied.
+        atk: Base attack at the represented level, or ``None`` when unavailable.
+        defence: Base DEF at the represented level, or ``None`` when unavailable.
+        speed: Base SPD at the represented level, or ``None`` when unavailable.
+            Light Cone detail stats do not supply this character-only stat.
+    """
 
     hp: int | None = None
     atk: int | None = None
@@ -111,7 +193,15 @@ class CharacterStats(Model):
 
 
 class Identifier(Model):
-    """A source name and slug, with an optional official ID accepted by lookups."""
+    """A source name and slug with optional official lookup identities.
+
+    Attributes:
+        name: Human-readable Prydwen name, which may repeat across forms.
+        identifier: Source slug accepted by the corresponding detail method.
+        official_id: Official numeric game ID resolved from live Nanoka data,
+            or ``None`` when no unique join is available.
+        alternate_ids: Other official IDs accepted for this same entity or form.
+    """
 
     name: str
     identifier: str

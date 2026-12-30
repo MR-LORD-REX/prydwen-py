@@ -11,7 +11,17 @@ from .common import StarRailDataset
 
 
 class RewardItem(Model):
-    """One code reward and its observed image."""
+    """One source-listed redemption reward, such as Stellar Jade or Fuel.
+
+    Attributes:
+        name: Source reward-item name without the separately parsed quantity.
+        quantity: Published item count, or ``None`` when the amount is unknown;
+            an absent quantity is not inferred to be zero or one.
+        source_id: Prydwen reward identifier from embedded data, if available;
+            it is not asserted to be an official in-game item ID.
+        icon: Observed source reward image reference, if supplied; the image
+            is not downloaded as part of parsing.
+    """
 
     name: str
     quantity: int | None
@@ -20,7 +30,35 @@ class RewardItem(Model):
 
 
 class RedeemCode(Model):
-    """A source-listed code; unknown expiry does not guarantee redeemability."""
+    """A source-listed redemption code with rewards and known expiry information.
+
+    An active listing with no known expiry does not guarantee acceptance by
+    the game's redemption service. Hidden source records are excluded before
+    constructing the parsed collection.
+
+    Attributes:
+        code: Exact published redemption code, preserving its case and spelling.
+        source_id: Prydwen code-record identifier, if exposed by embedded data;
+            this is separate from the redeemable ``code`` string.
+        added_on: Source date when the code was added, or ``None`` if absent;
+            it is not inferred to be the code's activation date.
+        expires_at: Known timezone-aware expiry instant, or ``None`` if the
+            source provides no expiry. Activity ends at this instant.
+        expiry_timezone: Source timezone label accompanying expiry metadata,
+            if any; it is preserved separately from ``expires_at``'s offset.
+        manually_expired: Whether the source explicitly marked this code as
+            expired; this overrides an active listing during activity checks.
+        source_state: Source listing state, normally ``active`` or ``expired``.
+            This records the captured page state rather than current activity.
+        group: Source display-group key or embedded program identifier, if
+            available; not a normalized event name or official reward ID.
+        rewards: Structured source reward items in published order, preserving
+            unknown quantities rather than inventing values.
+        legacy_rewards_text: Older free-text reward description, if supplied;
+            retained alongside structured rewards without interpreting it.
+        redeem_url: Computed official HoYoverse Star Rail redemption URL with
+            the exact code safely encoded as the ``code`` query parameter.
+    """
 
     code: str
     source_id: str | None = None
@@ -40,7 +78,19 @@ class RedeemCode(Model):
         return "https://hsr.hoyoverse.com/gift?code=" + quote(self.code, safe="")
 
     def is_active(self, at: datetime) -> bool:
-        """Apply manual expiry, known timestamps, and the source-listed state."""
+        """Apply known expiry information to the captured source listing.
+
+        Args:
+            at: Timezone-aware instant at which to evaluate the code.
+
+        Returns:
+            Whether the captured source lists the code as active and neither
+            manual expiry nor a known expiry instant rules it out. An unknown
+            expiry does not by itself invalidate an active listing.
+
+        Raises:
+            ValueError: If ``at`` is not timezone-aware.
+        """
         if at.tzinfo is None or at.utcoffset() is None:
             raise ValueError("at must be timezone-aware")
         if self.manually_expired or self.source_state == "expired":
@@ -51,7 +101,14 @@ class RedeemCode(Model):
 
 
 class RedeemCodes(StarRailDataset):
-    """A filtered collection of codes with its original source provenance."""
+    """Redemption-code records with their original source provenance.
+
+    Attributes:
+        codes: Visible source code records in published order. The public
+            client's ``redeem_codes()`` filters these for activity at every
+            read, including cache hits; direct parsing can retain expired rows.
+        total_count: Computed number of code records remaining in ``codes``.
+    """
 
     codes: list[RedeemCode]
 

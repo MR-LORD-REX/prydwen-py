@@ -68,7 +68,7 @@ class EndfieldClient(GameClient):
         )
 
     async def list_characters(self, *, force_new: bool = False) -> list[Identifier]:
-        """List character names and identifiers for future character-specific lookups.
+        """List character names and exact identifiers accepted by character_build().
 
         Args:
             force_new: Fetch and replace the character cache instead of reusing it.

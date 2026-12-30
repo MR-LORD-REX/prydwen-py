@@ -14,14 +14,40 @@ GameMode = Literal["MOC", "PF", "AS"]
 
 
 class RoleHeader(Model):
-    """A role column in source order."""
+    """A column describing a character's function in the tier list.
+
+    Attributes:
+        key: Parser role key: ``dps``, ``debuffer``, ``support``, or ``sustain``.
+            These are ranking categories, distinct from a character's Path.
+        name: Display label, such as DPS, Support DPS, Amplifier, or Sustain.
+            The ``debuffer`` key also covers source Specialist placements.
+    """
 
     key: str
     name: str
 
 
 class TierCharacter(CharacterIdentity):
-    """A specific role/form placement, retaining eidolons, tags, and movement marks."""
+    """One ranking placement with identity inherited from ``CharacterIdentity``.
+
+    A character can appear in multiple role columns; those placements remain
+    separate instead of being deduplicated by name or official ID.
+
+    Attributes:
+        eidolon: Ranking investment label such as ``E0`` or ``E6``. Embedded
+            parsing assigns E6 to four-star or special-rating entries and E0
+            otherwise; legacy DOM parsing retains the displayed label. Eidolons
+            are duplicate-character upgrades, and this label describes the
+            ranking assumption rather than a user's owned copy. Empty when no
+            label is available in a DOM-only record.
+        tags: Source gameplay or condition tags, such as Buff or SP-Friendly,
+            in source order. SP means the team's shared Skill Points.
+        marks: Source ranking annotations such as movement or ``watchlist``;
+            embedded ``watch`` marks are normalized to ``watchlist``.
+        icon_url: Read-only resolved icon URL as a string, or ``""`` when
+            unavailable; not included as a serialized field.
+        url: Read-only string form of the character's Prydwen ``source_url``.
+    """
 
     eidolon: str = ""
     tags: list[str] = Field(default_factory=list)
@@ -39,13 +65,25 @@ class TierCharacter(CharacterIdentity):
 
 
 class TierRole(RoleHeader):
-    """One tier's character placements for a role."""
+    """One tier's role column, with its key and name from ``RoleHeader``.
+
+    Attributes:
+        characters: Ranked placements in source order for this role and tier.
+            An empty list preserves an empty column rather than omitting it.
+    """
 
     characters: list[TierCharacter] = Field(default_factory=list)
 
 
 class Tier(Model):
-    """The exact source tier label and role columns, including empty columns."""
+    """A ranking band and its role columns, including empty columns.
+
+    Attributes:
+        name: Display tier label such as ``T0`` or ``T0.5``; lower numbers denote
+            the stronger bands in the published ranking, not a numerical score.
+        key: Parser or source CSS key for the tier, such as ``t0`` or ``t05``.
+        roles: Role columns in their recorded order, retaining empty columns.
+    """
 
     name: str
     key: str
@@ -53,7 +91,14 @@ class Tier(Model):
 
 
 class TierGroup(Model):
-    """Source groupings such as Apex and Meta."""
+    """A named group of tier bands, such as Apex or Meta.
+
+    Attributes:
+        key: Group identifier, such as ``apex``, ``meta``, ``niche``, or
+            ``forgotten``.
+        name: Human-readable group heading used by the source or parser mapping.
+        tiers: Tier bands in group order, not a flattened list of characters.
+    """
 
     key: str
     name: str
@@ -61,7 +106,19 @@ class TierGroup(Model):
 
 
 class TierList(Model):
-    """One mode's tier list, compatible with HSR Cards' group/role layout."""
+    """One endgame mode's ranking in the HSR Cards group-and-role layout.
+
+    Attributes:
+        mode: Display mode name: Memory of Chaos, Pure Fiction, or Apocalyptic
+            Shadow. Rankings apply to that mode's particular combat objectives.
+        mode_key: Source/parser mode key: ``moc``, ``pure``, or ``apo``. These
+            differ from the public method abbreviations PF and AS.
+        roles: Column headers in parser order, for consistent table rendering.
+        groups: Ordered groups containing tier bands and role placements.
+        updated: Optional source update label; remains ``None`` when the parser
+            does not extract one, rather than using the local fetch date.
+        tiers: Computed flattened tier list preserving group and tier order.
+    """
 
     mode: str
     mode_key: str
@@ -77,7 +134,15 @@ class TierList(Model):
 
 
 class TierLists(StarRailDataset):
-    """All modes parsed together so mode methods share a single persistent cache."""
+    """All supported tier modes with provenance from ``StarRailDataset``.
+
+    Attributes:
+        moc: Memory of Chaos ranking, or ``None`` when unavailable in the source.
+        pf: Pure Fiction ranking, or ``None`` when unavailable in the source.
+        as_: Apocalyptic Shadow ranking; the trailing underscore avoids Python's
+            ``as`` keyword. ``None`` means the mode was unavailable, for example
+            in an older DOM-only capture showing a different selected mode.
+    """
 
     moc: TierList | None = None
     pf: TierList | None = None
@@ -85,4 +150,9 @@ class TierLists(StarRailDataset):
 
 
 class ModeTierList(TierList, StarRailDataset):
-    """A public mode projection with the complete dataset's provenance and delivery metadata."""
+    """A public mode projection combining ranking fields and dataset provenance.
+
+    Inherits all ranking attributes from ``TierList`` and source, diagnostics,
+    delivery, and Nanoka enrichment attributes from ``StarRailDataset``. It
+    projects one mode from the shared cached ``TierLists`` resource.
+    """

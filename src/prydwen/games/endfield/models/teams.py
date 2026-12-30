@@ -8,7 +8,15 @@ from .common import CharacterRef
 
 
 class TeamSlot(Model):
-    """Candidate alternatives in one slot, without an invented role label."""
+    """Source-defined alternatives for one teammate position.
+
+    Attributes:
+        position: One-based teammate-group position after the separate core
+            group; this is not an in-game formation slot number.
+        candidates: Ordered alternatives for this one group, not operators that
+            must all be fielded simultaneously.
+        role_label: Explicit role label when known; None avoids inventing one.
+    """
 
     position: int
     candidates: list[CharacterRef]
@@ -16,7 +24,19 @@ class TeamSlot(Model):
 
 
 class TeamComposition(Model):
-    """A core character and independent source-defined teammate groups."""
+    """A core group and independent source-defined teammate groups.
+
+    Attributes:
+        identifier: Normalized team name used as the local composition key.
+        name: Displayed composition name.
+        archetype: Source CSS archetype marker, or None when absent; it is not
+            expanded into an inferred gameplay description.
+        background: Observed composition background artwork, or None when absent.
+        core: Candidates in the first displayed group, retained separately from
+            the remaining teammate groups.
+        slots: Remaining teammate groups in display order, preserving their
+            alternatives without enumerating every possible combination.
+    """
 
     identifier: str
     name: str
@@ -27,7 +47,13 @@ class TeamComposition(Model):
 
 
 class TeamTier(Model):
-    """An editorial team tier row."""
+    """One editorial team-ranking row.
+
+    Attributes:
+        tier: Tier label with whitespace removed, such as ``T0.5``.
+        raw_tier: Source tier label before whitespace normalization.
+        teams: Compositions in the source row's order.
+    """
 
     tier: str
     raw_tier: str
@@ -35,7 +61,15 @@ class TeamTier(Model):
 
 
 class TeamTierList(Dataset):
-    """Ordered team tiers and their stated endgame context."""
+    """Team rankings with Dataset provenance and editorial context.
+
+    Attributes:
+        tiers: Team-ranking rows in source order.
+        context: Source introduction and ranking assumptions, including the
+            evaluated endgame content when stated.
+        total_count: Number of compositions across rows, without expanding
+            teammate alternatives into additional combinations.
+    """
 
     tiers: list[TeamTier]
     context: str
